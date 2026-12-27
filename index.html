@@ -418,6 +418,25 @@
   .updateItem b{font-size:15.5px}
   .updateItem p{margin:3px 0 0;color:#aebbe8;font-size:13px;line-height:1.6}
   .updateItem .soon{margin-left:auto;flex:0 0 auto;align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.12em;color:#ffd166;border:1px solid rgba(255,209,102,.5);border-radius:6px;padding:3px 7px}
+  .setGroup .trackBtn{margin:8px 0}
+  /* 反馈 / 联系作者：游戏里直接填，一键复制发给作者 */
+  #feedbackOverlay .panel{text-align:left}
+  .fbLabel{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:900;color:#dbe4ff;margin:16px 2px 8px}
+  .fbLabel small{font-weight:700;color:#7183b8;font-variant-numeric:tabular-nums}
+  .fbChips{display:flex;flex-wrap:wrap;gap:8px}
+  .fbChip{border-radius:999px;padding:9px 15px;min-height:40px;font-size:13.5px;font-weight:800;background:rgba(255,255,255,.05);border:1.5px solid rgba(170,185,255,.22);color:#c6d2f5;touch-action:manipulation}
+  .fbChip.on{border-color:#ffb02e;background:linear-gradient(90deg,#ffe29a,#ffb02e);color:#231203}
+  .fbChip:active{transform:scale(.97)}
+  .fbText{width:100%;border:1.5px solid rgba(170,185,255,.22);border-radius:14px;padding:12px 13px;font-size:16px;line-height:1.55;background:rgba(255,255,255,.06);color:#fff;outline:none;font-family:inherit;user-select:text;-webkit-user-select:text}
+  textarea.fbText{min-height:112px;resize:vertical}
+  .fbText:focus{border-color:#ffd166;background:rgba(255,209,102,.06)}
+  .fbText::placeholder{color:#7183b8}
+  .fbMeta{margin-top:14px;background:rgba(255,255,255,.05);border:1px solid rgba(170,185,255,.16);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.75;color:#aebbe8;word-break:break-all}
+  .fbMeta b{color:#dbe4ff}
+  .fbHint{color:#93a4d8;font-size:12px;line-height:1.65;margin:10px 2px 0}
+  .fbStatus{min-height:22px;margin:12px 2px 0;font-size:13.5px;font-weight:800;color:#a7f3d0;line-height:1.5}
+  .fbStatus.warn{color:#ffb3c2}
+  #fbPreview{display:none;margin-top:10px;min-height:150px;font-size:13.5px}
   .slot,.shopItem{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;margin-top:12px}
   .slot b,.shopItem b{font-size:16px}
   .slot p,.shopItem p{margin:5px 0 0;color:#aebbe8;font-size:13px;line-height:1.6}
@@ -2169,12 +2188,44 @@
       <div class="setRow"><div class="setTxt"><b>成绩 · 主角林夜</b><small>最高分 <span id="wBest">0</span> · 累计 <span id="wTotal">0</span> 分 · <span id="wRuns">0</span> 局 · 照片 <span id="wPhotos">0/42</span></small></div></div>
       <button class="trackBtn" id="tutorialBtn"><span><b>新手教学</b><small id="tutorialSub">30 秒教学夜 · 先学再玩</small></span><span class="trackState">去学</span></button>
       <button class="trackBtn" id="rulesBtn"><span><b>玩法说明</b><small>听声辨位 · 电话好感 · 吵赢爸妈</small></span><span class="trackState">查看</span></button>
+      <button class="trackBtn" id="feedbackBtn"><span><b>反馈 / 联系作者</b><small>卡顿 · 闪退 · 存档丢失 · 玩法建议，游戏里直接填</small></span><span class="trackState">去反馈</span></button>
       <p class="tag" style="text-align:left;margin:8px 2px 2px">键盘：空格长按玩 / 1·2 选回复 / T 切微信·朋友圈·小说 / H 藏手机 / C 长按充电 / F 翻身 · 建议戴耳机</p>
     </div>
     <div class="setSec">存 档 与 开 发</div>
     <button class="dangerBtn" id="clearSaveBtn" style="margin-top:0">清除全部存档</button>
     <p class="tag" style="text-align:left;margin-top:8px">清除前要你自己点确认、等满三秒，不会一点就把存档点没。</p>
     <div class="devKeyRow" id="devEntryRow" style="margin-top:12px;display:none"><button id="devUnlockBtn" style="flex:1">打开开发面板</button></div>
+  </div></div>
+
+  <!-- 反馈 / 联系作者：游戏里直接填，复制后粘贴发给作者 -->
+  <div class="overlay" id="feedbackOverlay"><button class="closeX" id="feedbackCloseBtn" aria-label="关闭反馈">✕</button><div class="panel glassPanel">
+    <div class="panelHead">
+      <span class="headIco" style="background:linear-gradient(160deg,#14b8a6,#065f46);border-color:rgba(153,246,228,.5);color:#ccfbf1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span>
+      <span><h2>反馈 / 联系作者</h2><p class="tag">卡顿、闪退、音频异常、存档丢失或玩法问题，都写在这里。</p></span>
+    </div>
+    <div class="fbLabel">问题类型</div>
+    <div class="fbChips" id="fbTypeChips" role="group" aria-label="问题类型">
+      <button class="fbChip on" data-fb-type="卡顿 / 闪退">卡顿 / 闪退</button>
+      <button class="fbChip" data-fb-type="存档问题">存档问题</button>
+      <button class="fbChip" data-fb-type="音频异常">音频异常</button>
+      <button class="fbChip" data-fb-type="画面 / 操作">画面 / 操作</button>
+      <button class="fbChip" data-fb-type="玩法建议">玩法建议</button>
+      <button class="fbChip" data-fb-type="其他">其他</button>
+    </div>
+    <div class="fbLabel"><span>问题描述</span><small id="fbCount">0 / 500</small></div>
+    <textarea class="fbText" id="fbDesc" maxlength="500" placeholder="比如：第几章、点了什么、发生了什么。越具体，作者越好修。"></textarea>
+    <div class="fbLabel"><span>联系方式（选填）</span><small>方便作者回你</small></div>
+    <input class="fbText" id="fbContact" type="text" maxlength="60" placeholder="QQ / 微信 / 邮箱，留一个就行" autocomplete="off">
+    <div class="fbMeta" id="fbMeta">设备信息会自动带上，不用你自己查。</div>
+    <p class="fbHint">点「复制反馈」后，粘贴到评论或私信发给作者就行；有截图或录屏的话一起发。别填手机号、身份证、家庭住址。</p>
+    <div class="fbStatus" id="fbStatus" role="status"></div>
+    <button class="primaryBtn" id="fbCopyBtn">复制反馈</button>
+    <div class="btnRow">
+      <button class="ghostBtn" id="fbShareBtn" style="display:none">分享给作者</button>
+      <button class="ghostBtn" id="fbClearBtn">清空重写</button>
+    </div>
+    <button class="ghostBtn" id="fbFormBtn" style="display:none">打开反馈问卷</button>
+    <textarea class="fbText" id="fbPreview" readonly aria-label="反馈内容，长按复制"></textarea>
   </div></div>
 
   <!-- 后续剧情更新预留入口 -->
@@ -2298,6 +2349,7 @@
     <div class="pauseMusic"><span class="pmTxt"><b>背景音乐</b><small id="pauseMusicName">惊悚弦乐 · 拖动立刻试听</small></span>
       <span class="volWrap"><input type="range" id="pauseMusicVol" min="0" max="100" value="70" aria-label="背景音乐音量"><span class="volVal" id="pauseMusicVolVal">70%</span></span></div>
     <button class="ghostBtn" id="pauseSettingsBtn">设置 · 选曲 / 音效 / 画质</button>
+    <button class="ghostBtn" id="pauseFeedbackBtn">反馈问题 · 卡顿 / 闪退 / 存档</button>
     <button class="ghostBtn" id="pauseHomeBtn">存档并回主页</button>
     <button class="ghostBtn" id="pauseEndBtn">结束本局 · 结算金币</button>
   </div></div>
@@ -2883,10 +2935,13 @@ function imgSrcHD(src){
   if(src.indexOf("data:")===0||src.indexOf("blob:")===0||src.indexOf("assets/")===0)return src;
   return IMG_KEYS[src]?"assets/"+src:IMG_FALLBACK;
 }
+/* 2026-12-27整改换图(楼梯补全身/林夜发型统一撑伞版),版本号绕开旧缓存 */
+var IMG_V2={"goddess/yemao-stairwell.jpg":1,"goddess/xiaomei-linye-market.jpg":1,"goddess/taotao-linye-cabin.jpg":1,"goddess/jiangyue-linye-track.jpg":1};
 function imgThumbSrc(src){
   /* 收集墙76张/朋友圈/商店列表全解原图(每张900x1600)会把低内存WebView撑到被系统回收=闪退。
      列表只用360px缩略图(assets/thumb/),点开看大图/设壁纸才用原图。 */
   if(!src||typeof src!=="string"||!IMG_KEYS[src])return imgSrc(src);
+  if(IMG_V2[src])return "assets/thumb/"+src+"?v=2";
   return "assets/thumb/"+src;
 }
 /* 任何图片加载失败都换占位图,不留破图图标、不撑坏布局(只换一次,不循环) */
@@ -2904,6 +2959,7 @@ function imgSrc(src){
   if(meta.settings.imgQ!=="hd"&&IMG_SMOOTH_KEYS[src])return "assets/smooth/"+src;
   if(src==="goddess/suqing-avatar.jpg")return "assets/"+src+"?v=3";
   if(src==="goddess/yemao-avatar.jpg")return "assets/"+src+"?v=2";
+  if(IMG_V2[src])return "assets/"+src+"?v=2";
   return "assets/"+src;
 }
 var QUALITY_PRESETS={smooth:{name:"流畅",fps:30,imgQ:"smooth"},
@@ -4014,7 +4070,7 @@ function restore(snap){
 /* ============ 流程 ============ */
 function hideAllOverlays(){["homeOverlay","settingsOverlay","slotsOverlay","shopOverlay","scriptOverlay","devOverlay",
   "perkOverlay","nightOverlay","pauseOverlay","endOverlay","levelsOverlay","imgViewer","confirmOverlay","dangerOverlay","updateOverlay",
-  "wallOverlay","rankOverlay","achOverlay","parentOverlay","tutorialOverlay","rulesOverlay","bagOverlay","clearOverlay"].forEach(hide);
+  "wallOverlay","rankOverlay","achOverlay","parentOverlay","tutorialOverlay","rulesOverlay","bagOverlay","clearOverlay","feedbackOverlay"].forEach(hide);
   $("jumpscare").classList.remove("show","classMode");app.classList.remove("shaking")}
 function startRun(fromChapter,origin){
   audio();hideAllOverlays();clearHoldPointers();
@@ -10049,6 +10105,136 @@ tap($("wallBtn"),function(){audio();closeDrawer();renderWall();show("wallOverlay
 tap($("rankBtn"),function(){audio();closeDrawer();renderRank();show("rankOverlay")});
 tap($("achBtn"),function(){audio();closeDrawer();renderAch();show("achOverlay")});
 tap($("rulesBtn"),function(){audio();show("rulesOverlay")});
+/* ============ 反馈 / 联系作者：游戏内填写，一键复制（问卷链接建好后填 FEEDBACK_FORM_URL 即出现问卷按钮） ============ */
+var FEEDBACK_FORM_URL=""; /* 腾讯问卷/问卷星链接，填上后反馈页自动多出「打开反馈问卷」 */
+var FEEDBACK_BUILD="2026.12.27";
+var fbType="卡顿 / 闪退",fbReturn="";
+function fbDeviceText(){
+  var ua=navigator.userAgent||"",os="未知系统",browser="浏览器",model="";
+  if(/iPhone|iPad|iPod/i.test(ua))os="iOS"+((ua.match(/OS ([\d_]+)/)||[])[1]?" "+RegExp.$1.replace(/_/g,"."):"");
+  else if(/Android/i.test(ua)){os="Android"+((ua.match(/Android ([\d.]+)/)||[])[1]?" "+RegExp.$1:"");
+    var m=ua.match(/;\s*([^;)]+?)\s+Build\//);if(m)model=m[1].trim()}
+  else if(/Windows/i.test(ua))os="Windows";
+  else if(/Mac OS X/i.test(ua))os="macOS";
+  if(/MicroMessenger/i.test(ua))browser="微信内打开";
+  else if(/QQ\//i.test(ua))browser="QQ 内打开";
+  else if(/aweme|Douyin|Bytedance/i.test(ua))browser="抖音内打开";
+  else if(/Edg\//i.test(ua))browser="Edge";
+  else if(/Chrome\//i.test(ua))browser="Chrome";
+  else if(/Safari\//i.test(ua))browser="Safari";
+  else if(/Firefox\//i.test(ua))browser="Firefox";
+  var scr=window.innerWidth+"×"+window.innerHeight;
+  return (model?model+" · ":"")+os+" · "+browser+" · 屏幕 "+scr;
+}
+function fbContextText(){
+  var where=isClass()?"课堂":"卧室";
+  if(G&&G.phase&&G.phase!=="menu")return where+" · "+chapterLabel(G.night,G.mode||meta.mode);
+  return where+" · "+diffName()+"难度 · 已选第 "+selectedChapter()+" 章（主页）";
+}
+function fbSyncMeta(){
+  $("fbMeta").innerHTML="<b>自动带上：</b>游戏版本 "+FEEDBACK_BUILD+" 版<br>"+
+    fbDeviceText().replace(/</g,"&lt;")+"<br>当前进度："+fbContextText().replace(/</g,"&lt;");
+}
+function fbStatus(msg,warn){
+  var el=$("fbStatus");el.textContent=msg||"";el.className="fbStatus"+(warn?" warn":"");
+}
+function openFeedback(from){
+  swallowNextClick();audio();
+  fbReturn=from||"";
+  if(fbReturn)hide(fbReturn);
+  fbSyncMeta();fbStatus("");
+  $("fbPreview").style.display="none";
+  $("fbShareBtn").style.display=navigator.share?"":"none";
+  $("fbClearBtn").parentNode.style.gridTemplateColumns=navigator.share?"1fr 1fr":"1fr";
+  $("fbFormBtn").style.display=FEEDBACK_FORM_URL?"":"none";
+  show("feedbackOverlay");
+}
+function closeFeedback(){
+  swallowNextClick();audio();hide("feedbackOverlay");
+  if(fbReturn==="pauseOverlay"&&G.paused)show("pauseOverlay");
+  else if(fbReturn==="settingsOverlay"){syncSettingsUI();show("settingsOverlay")}
+  else if(G.phase==="menu")show("homeOverlay");
+  fbReturn="";refreshWallet();
+}
+tap($("feedbackBtn"),function(){openFeedback("settingsOverlay")});
+tap($("pauseFeedbackBtn"),function(){openFeedback("pauseOverlay")});
+tap($("feedbackCloseBtn"),function(){closeFeedback()});
+document.querySelectorAll("#fbTypeChips .fbChip").forEach(function(b){
+  tap(b,function(){
+    fbType=b.getAttribute("data-fb-type");
+    document.querySelectorAll("#fbTypeChips .fbChip").forEach(function(c){
+      c.className="fbChip"+(c===b?" on":"")});
+  });
+});
+/* 输入时拦住全局游戏快捷键（空格/H/F 等），和聊天输入框同一套 */
+["fbDesc","fbContact","fbPreview"].forEach(function(id){
+  var el=$(id);
+  el.addEventListener("keydown",function(e){e.stopPropagation()});
+  el.addEventListener("keyup",function(e){e.stopPropagation()});
+  el.addEventListener("pointerdown",function(e){e.stopPropagation()});
+});
+$("fbDesc").addEventListener("input",function(){
+  $("fbCount").textContent=this.value.length+" / 500";
+  if(this.value.trim())fbStatus("");
+});
+function fbBuildText(){
+  var desc=$("fbDesc").value.trim(),contact=$("fbContact").value.trim();
+  if(!desc){
+    fbStatus("先写一句问题描述，作者才知道修哪里。",true);
+    $("fbDesc").focus();
+    return "";
+  }
+  var lines=["【撑到天亮 · 玩家反馈】",
+    "问题类型："+fbType,
+    "问题描述："+desc,
+    "当前进度："+fbContextText(),
+    "游戏版本："+FEEDBACK_BUILD+" 版",
+    "设备："+fbDeviceText()];
+  if(contact)lines.push("联系方式："+contact);
+  lines.push("（有截图或录屏的话请一起发）");
+  return lines.join("\n");
+}
+function fbCopyDone(){
+  $("fbCopyBtn").textContent="已复制 ✓ 粘贴发给作者";
+  fbStatus("复制好了，粘贴到评论或私信发给作者就行。");
+  toast("反馈已复制，粘贴发给作者",2200);
+  setTimeout(function(){$("fbCopyBtn").textContent="复制反馈"},2600);
+}
+function fbCopyFallback(txt){
+  var ta=document.createElement("textarea");ta.value=txt;
+  ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+  ta.focus();ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy")}catch(e){ok=false}
+  ta.remove();
+  if(ok)fbCopyDone();
+  else{
+    var pv=$("fbPreview");pv.value=txt;pv.style.display="block";
+    pv.focus();pv.select();
+    fbStatus("自动复制没成功，长按下面这段文字手动复制。",true);
+  }
+}
+tap($("fbCopyBtn"),function(){
+  var txt=fbBuildText();if(!txt)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(fbCopyDone,function(){fbCopyFallback(txt)});
+  }else fbCopyFallback(txt);
+});
+tap($("fbShareBtn"),function(){
+  var txt=fbBuildText();if(!txt||!navigator.share)return;
+  navigator.share({title:"撑到天亮 · 玩家反馈",text:txt}).then(function(){
+    fbStatus("发出去啦，谢谢反馈。");
+  },function(){/* 玩家取消分享，不打扰 */});
+});
+tap($("fbClearBtn"),function(){
+  $("fbDesc").value="";$("fbContact").value="";
+  $("fbCount").textContent="0 / 500";
+  $("fbPreview").style.display="none";fbStatus("");
+  $("fbDesc").focus();
+});
+tap($("fbFormBtn"),function(){
+  if(FEEDBACK_FORM_URL)window.open(FEEDBACK_FORM_URL,"_blank");
+});
 /* 主页底部导航 -> 二级抽屉 */
 var DRAWER_INFO={story:["剧情","选章 · 剧本 · 存档"],collect:["收集","照片 · 成就 · 排行"],
   shop:["商店","金币商店 · 每日奖励 · 背包"]};
