@@ -564,6 +564,13 @@
   .flashBar{height:5px;background:#ffd7e2;border-radius:3px;margin-top:7px;overflow:hidden}
   .flashBar i{display:block;height:100%;background:#ff2e63;border-radius:3px}
   .flashGone{opacity:.75}
+  #doubleChip{display:none;font-weight:900;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;background:linear-gradient(90deg,#b3540a,#e8a33e);border:1px solid #ffd166;color:#fff8e6;font-variant-numeric:tabular-nums}
+  #doubleChip.show{display:block}
+  .loadBubble{border:1.5px solid #f3c6d4;background:#fff7fa;border-radius:12px;border-bottom-left-radius:4px;padding:10px 12px;max-width:76%;text-align:left}
+  .loadBubble b{color:#c2185b;font-size:13px;display:block}
+  .loadBubble small{color:#8a5a6e;font-size:11px;line-height:1.5;display:block;margin-top:2px}
+  .loadBar{height:5px;background:#ffd7e2;border-radius:3px;margin-top:7px;overflow:hidden;display:block}
+  .loadBar i{display:block;height:100%;background:#ff5d8f;border-radius:3px;transition:width .12s linear}
   #momentsPane{flex:1;min-height:0;display:none;flex-direction:column;background:#fff;color:#191919}
   #momentsPane.show{display:flex}
   #momentsScroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;touch-action:pan-y;background:#fff}
@@ -1915,7 +1922,7 @@
     <div id="hudMid">
       <div id="expoWrap"><span class="expoLab">暴露值</span><div class="bar"><div class="fill" id="expoFill"></div></div><b id="expoVal">0</b></div>
       <div id="multRow">
-        <div id="multPill"><small>连贪</small> ×<span id="multVal">1.0</span></div>
+        <div id="multPill"><small>连贪</small> ×<span id="multVal">1.0</span></div><div id="doubleChip">双倍分 <span id="doubleVal">10.0</span>s</div>
         <div id="streakBar"><div id="streakFill"></div></div>
         <button id="postureBtn" aria-label="切换姿势">对着门</button>
         <button id="perkBtn" type="button" aria-expanded="false" aria-label="查看全部词条">词条 0 ▾</button>
@@ -2105,15 +2112,16 @@
         <li><span class="dot" style="background:#2ee6a8">电</span><span>第一章开局 <b>100% 电量</b>，之后<b>电量继承到下一章</b>（昨晚剩多少今晚就多少），安全线 <b>60%</b>。查房时低于 60% 露馅：<b>50% 以上还能狡辩，低于 50% 不给狡辩直接抓</b>；任务做完低于 60% 睡过去也算通关，但<b>明早老妈查电量要狡辩</b>，低于 50% 明早直接被抓。充电次数按难度分档：<b>简单模式无限次充</b>，标准每夜 1 次（充电宝词条 +1），噩梦每夜只有 1 次（充电宝词条也不增加），<b>夜猫传奇充电无限次</b>、只是充得更慢；都能<b>充满 100%</b>，松手可拔线，充电时被查会被抓。<b>简单模式耗电也偏快</b>，一直亮屏贪下去电量会跌破 60% 安全线，无限充电就是拿来用的；电量掉到 75% 以下充电按钮会发光提醒。</span></li>
         <li><span class="dot" style="background:#ff5d8f">聊</span><span>手机里有<b>微信消息</b>和<b>小说连载</b>——小说是苏晴×林夜的甜宠连载《人前装不熟，人后哄我到天亮》，女主苏晴、男主林夜，讲的就是他俩人前装不熟、人后甜到天亮的那些事，三部连着读。<b>手机屏幕只用来看</b>：点手机里切换微信/朋友圈/小说，在聊天列表点联系人进去，<b>回复选项就在手机聊天页里</b>，点开联系人手机保持大屏不缩小；点回复或自己打字发信息，她隔几秒就会回你，一轮接一轮聊下去；单指先长按底部开屏、松手趁屏幕还亮着点手机里回复，双指也可以一只手长按不松、另一只手点。<b>剧本不能自己选</b>，剧情按章节推进，通关任一篇全部章节后才解锁自选。回复给额外分，连聊越久分越多，但暴露也涨得越凶——聊上头最容易被抓。小说点<b>「继续读下一段」</b>翻页（开屏停在小说页也会自动往下读），读到关键处还会弹出<b>分支选择</b>，选得越冒险分越多、暴露也越高。<b>读完一章得金币</b>（夜越深、难度越高给得越多），<b>读满奖励章数再得一个随机词条</b>；简单篇第 6 章起读小说才算过关任务（标准/噩梦/夜猫篇每章都有），之前自由探索也有奖励，按钮上会显示进度。屏幕关着时什么都点不了，先长按底部大按钮开屏。<b>过关条件明说（任务按章递增）</b>：简单篇第 1 章聊完 <b>1 人</b>，第 2-4 章 <b>2 人</b>，第 5 章起 <b>3 人</b>，第 4 章起加<b>朋友圈互动</b>，第 6 章起加<b>读完小说</b>；标准/噩梦/夜猫篇任务更满（每人回满 <b>3 轮</b>算聊完，主线回满 3 轮、其他人 2 轮；必须含本章主线，夜猫传奇必须聊夜猫、课间心跳必须聊晨曦）。每夜顶部有 <b>4 分钟天亮倒计时</b>：任务做完就算通关，提前做完可以点<b>「睡觉到天亮」</b>直接过关并弹出是否进入下一关，也可以继续聊天、逛朋友圈、读小说自由探索刷分到倒计时结束；倒计时到 0 还没做完，这一夜不通关，可重开本关。查房和天亮时电量要不低于 <b>60%</b>。每章有<b>单局分数上限</b>（章节越往后、难度越高，上限越高）：到上限后继续探索不再加分，照片、好感和金币照常；重新打一局可以重新拿，不能靠反复刷第一章无限刷分。顶部任务条实时显示进度、还差什么和本夜分数上限</span></li>
         <li><span class="dot" style="background:#07c160">微</span><span>手机里是<b>微信聊天列表</b>：傲娇苏晴、甜妹桃桃、御姐顾晚、班花江月、小美、妹妹晓晓、正着门的小明和阿强排在一起，<b>点进去就能发信息</b>，也能自己打字发。她们发来的<b>动漫图可以点开看大图</b>。<b>背对门趴着玩有彩蛋</b>：好几个女神会同时给你发暧昧消息，红点一个接一个——越看越投入，越容易被抓。</span></li>
-        <li><span class="dot" style="background:#ff2e4d">夜</span><span><b>难度独立成篇</b>：简单 16 章、标准 10 章、噩梦 8 章、夜猫传奇/课间心跳 6 章，卧室与课堂各一份独立剧情，每章找你的人、对话、朋友圈都不同、不重复；通关任一篇全部章节解锁自选剧本；<b>难度专属剧情</b>：<b>噩梦 / 夜猫传奇专属</b>苏晴「教室 · 校服」、顾晚「健身房 · 运动装」朋友圈照片；<b>夜猫传奇专属</b>夜猫全线恐怖暧昧剧情和她的专属照片（聊天 + 朋友圈 + 限时闪照），夜猫传奇篇之外夜猫是信号外、聊不了；课堂最难篇是课间心跳，晨曦坐你前排。照片墙和朋友圈里都标了「专属」，选对应难度才解锁。<b>简单</b>巡逻慢、暴露涨得慢、被抓有 <b>3 次复活机会</b>跟爸妈吵，充电无限次，闭眼能过第一夜；标准 2 次、噩梦 1 次、夜猫传奇 0 次只能买道具；<b>噩梦</b>难度系数更高、声音更弱；最难的<b>夜猫传奇</b>另有恐怖彩蛋，恐怖剧情和暧昧剧情混在一起，夜猫会在窗外等你，<b>充电无限次</b>（充得更慢）。所有难度第一夜开局都先选一个弱词条。金币商店能买<b>女生喜欢的东西解锁新剧情</b>，还有<b>复活甲、100分试卷、奖状（抵挡2次）</b>一次性保命道具，给男生买礼物能换回有用东西。</span></li>
+        <li><span class="dot" style="background:#ff2e4d">夜</span><span><b>难度独立成篇</b>：简单 16 章、标准 10 章、噩梦 8 章、夜猫传奇/课间心跳 6 章，卧室与课堂各一份独立剧情，每章找你的人、对话、朋友圈都不同、不重复；通关任一篇全部章节解锁自选剧本；<b>难度专属剧情</b>：<b>噩梦 / 夜猫传奇专属</b>苏晴「教室 · 校服」、顾晚「健身房 · 运动装」朋友圈照片；<b>夜猫传奇专属</b>夜猫全线恐怖暧昧剧情和她的专属照片（聊天 + 朋友圈 + 限时闪照），夜猫传奇篇之外夜猫是信号外、聊不了；课堂最难篇是课间心跳，晨曦坐你前排。照片墙和朋友圈里都标了「专属」，选对应难度才解锁。<b>简单</b>巡逻慢、暴露涨得慢、被抓有 <b>4 次复活机会</b>跟爸妈吵、藏手机 3 次，充电无限次，闭眼能过第一夜；标准复活 3 次/藏手机 2 次、噩梦 2 次/1 次、夜猫传奇/课间心跳 1 次/1 次，再被抓只能靠道具；<b>噩梦</b>难度系数更高、声音更弱；最难的<b>夜猫传奇</b>另有恐怖彩蛋，恐怖剧情和暧昧剧情混在一起，夜猫会在窗外等你，<b>充电无限次</b>（充得更慢）。所有难度第一夜开局都先选一个弱词条。金币商店能买<b>女生喜欢的东西解锁新剧情</b>，还有<b>复活甲、100分试卷、奖状（抵挡2次）</b>一次性保命道具，给男生买礼物能换回有用东西。</span></li>
         <li><span class="dot" style="background:#c084fc">词</span><span>第一夜开局<b>全屏大卡三选一</b>，先给一个弱一点的普通词条熟悉节奏；每撑过一夜再三选一，<b>夜越深稀有、史诗概率越高，效果越强</b>（撑过第 2 夜的那次三选一必出稀有以上，撑过第 3 夜必出史诗）：充电宝、厚被子、灵敏听觉、猫眼判断、假闹钟……可叠加。三张都不想要就点<b>「刷新三选一」</b>：<b>每轮送 1 次免费刷新</b>，之后优先消耗 <b>1 张刷新券</b>（商店 120 金币），没券也能花 <b>160 金币</b>，每次换一整组新的三选一，开局那次也能刷。<b>稀有保底</b>：同一轮刷新到第 <b>2 次</b>，这一组必出稀有以上词条（免费那次也计入，开局那轮也算），按钮上会写保底进度。<b>灵敏听觉</b>放大脚步/心跳声：简单关卡效果最强、声音最大，难度越高放大越弱。</span></li>
         <li><span class="dot" style="background:#7dd3fc">币</span><span><b>金币不是直接掉的，是分数结算换的</b>：简单每 100 分换 4 金币（约 25 分 = 1 金币），标准每 100 分换 5 金币（20 分 = 1 金币），噩梦每 100 分换 8.5 金币（约 12 分 = 1 金币），夜猫传奇/课间心跳每 100 分换 11 金币（约 9 分 = 1 金币），结算向下取整。每章有分数上限，单局最多能拿多少看上限：简单第 1 章上限 1080 分、打满约 43 金币，第 16 章上限 5280 分、打满约 211 金币；标准第 10 章上限 4900 分约 245 金币；噩梦第 8 章上限 7990 分约 679 金币；夜猫第 6 章上限 9900 分约 1089 金币。没打满就按实际分数换。读完小说章节另有直接金币，不走分数换算。金币在商店换壁纸、礼物、皮肤与保命道具，越稀有越贵，问号场景上万。商店<b>上下滑动不会误购</b>，购买还要再确认一次。游戏里<b>不显示已经查房几次</b>，除非买了道具<b>「牢记查房次数」</b>，它才会帮你记着。</span></li>
         <li><span class="dot" style="background:#ff9db1">贪</span><span><b>贪越久她越暧昧</b>：连贪到 ×2 她主动发话，×2.5 发单张生活照，×3 发<b>限时闪照</b>（几秒就消失，点开收集）。松手关屏她话说到一半就<b>断章</b>，明晚才续。回复选项选对好感大涨、她更愿意发照片（好感高还会主动多发一张）；选错好感大跌，<b>好感跌进负数她会骂人、扣着照片不发</b>，先把她哄回正数才有照片看。</span></li>
         <li><span class="dot" style="background:#07c160">圈</span><span>手机里有<b>朋友圈</b>：女生单发是单张，拼接图发朋友圈；男生也会发疯魔日常（扣篮、网吧、抓纸找坑位……）。点赞、评论（对方会回复你）都能把照片收集进<b>照片墙</b>，每关聊天和朋友圈照片都不同，集齐很难。<b>点赞好感 +1、评论好感 +2</b>，好感跨过 5/10/16/24 每档再解锁她一张还没收集的照片；第 4 夜起朋友圈互动算过关任务，之前自由探索也有奖励（见上面）。<b>朋友圈小坑</b>：加了你爸妈的人是设定好的——老师、男生同学、江月加了，其他女生没加。<b>简单/标准</b>看动态下面的<b>点赞名单</b>：名单里出现<b>妈妈/爸爸</b>，说明这条他们看得见，你大半夜点赞或评论，他们立刻知道你没睡，<b>直接冲进来抓手机</b>进父母问答（简单模式朋友圈顶部还会直接提醒你先看名单）。<b>噩梦/夜猫传奇名单没爸妈也不代表安全</b>——爸妈只是没点赞，加了爸妈的人发的动态他们都可能看见，别手贱。爸妈自己发的更别碰。第一次玩先过主页「新手教学」30 秒教学夜，学会长按、松手、回消息再开局。</span></li>
         <li><span class="dot" style="background:#c084fc">假</span><span>小心<b>假突脸</b>：脚步逼近、门把手转动、黑影一闪，最后可能只是猫或风吹窗帘。真假难辨，别一吓就松手，也别贪到真被抓。</span></li>
-        <li><span class="dot" style="background:#ff5d6c">吵</span><span>被抓不是直接结束：有复活机会就能<b>跟爸妈对话吵</b>（每夜最多狡辩 2 次：简单/标准 2 次、噩梦 1 次、夜猫传奇 0 次只能买道具，第三次被抓直接没收）。<b>选对回复气势 +18，选错 -14</b>，每句都有反应时间：<b>简单给得久、噩梦和夜猫传奇给得短</b>，题库也扩充了，超时算心虚。吵赢保住手机和今晚收集，吵输删女神微信、清空本夜照片和聊天。</span></li>
+        <li><span class="dot" style="background:#ff5d6c">吵</span><span>被抓不是直接结束：有复活机会就能<b>跟爸妈对话吵</b>（狡辩次数一晚总共：简单 4 次、标准 3 次、噩梦 2 次、夜猫传奇/课间心跳 1 次，用完再被抓只能靠道具，道具也没有就直接没收）。<b>选对回复气势 +18，选错 -14</b>，每句限时：<b>简单 12 秒、标准 10 秒、噩梦 8 秒、夜猫传奇/课间心跳 6 秒</b>，超时算心虚。卧室、课堂各 24 题，选项看着都像对的，细节里藏坑；<b>同一晚不重复出题</b>，再被抓换角度追问得更细、专盯你用过的借口，<b>同一借口别用第二遍，会被当场拆穿</b>。吵赢保住手机和今晚收集，吵输删女神微信、清空本夜照片和聊天。</span></li>
         <li><span class="dot" style="background:#ff5d8f">电</span><span><b>电话好感</b>：女生和兄弟会打语音电话来。<b>接通好感涨</b>，好感越高她越常发单张照片给你；<b>拒绝她会质问为什么不接</b>，选对借口圆过去好感反而涨，圆不过好感降。打电话声音大，<b>更容易招来父母巡查</b>（巡查来得更快、暴露涨得更快），但<b>通话时屏幕不会自动关、门动也不会打断电话</b>；听见脚步自己赶紧<b>挂断 + 关屏</b>，反应快就能触发下面的逃脱判定。难度越高，来电越勤、圆谎时间越短。</span></li>
-        <li><span class="dot" style="background:#2ee6a8">逃</span><span><b>暴露拉满也能逃</b>：暴露到 100% 不再直接被抓，你有一小会儿反应时间，<b>及时关屏（或挂断电话、藏手机）就有概率不被抓</b>——简单约 85%、<b>标准约 70%</b>、噩梦约 55%、夜猫传奇约 40%，夜越深概率越低，关得越快概率越高。查房进门前最后一刻才关屏、或刚挂断电话，也按这个概率判定；一直亮屏/一直通话到她进门，基本跑不掉。<b>藏手机是被抓时的复活机会，每夜 3 次</b>：被抓瞬间二选一——<b>藏进被子</b>消耗 1 次更稳（<b>简单稳过，她不查被子</b>；标准约 85%、噩梦约 70%、夜猫传奇约 55%），<b>不藏装睡硬扛</b>不消耗但拼概率（简单约 60% 到夜猫传奇约 20%）。都没躲过去，再走保命道具和跟爸妈吵。朋友圈被爸妈看见、电量露馅这类证据确凿的，藏了也没用。</span></li>
+        <li><span class="dot" style="background:#2ee6a8">逃</span><span><b>暴露拉满也能逃</b>：暴露到 100% 不会直接被抓，只会把她招来——<b>脚步声至少提前 3 秒响起</b>（难度越高脚步越轻，简单最响、夜猫传奇/课间心跳最轻，但一定听得见，还伴随门缝光、黑影和门把手声），<b>预警里关屏装睡（或挂断电话）必躲过</b>，不拼概率；听到脚步还一直亮屏/通话到她进门，才会被抓。电量跌破 20%、朋友圈被爸妈老师看见也一样：先招来巡查，听见脚步关屏就能躲。<b>藏手机是被抓时的救命机会，一晚总共随难度减：简单 3 次、标准 2 次、噩梦 1 次、夜猫传奇/课间心跳 1 次</b>（厚被子词条、枕头加厚垫另加）：被抓瞬间二选一——<b>藏进被子</b>消耗 1 次更稳（<b>简单稳过，她不查被子</b>；标准约 85%、噩梦约 70%、夜猫传奇约 55%），<b>不藏装睡硬扛</b>不消耗但拼概率（简单约 60% 到夜猫传奇约 20%）。都没躲过去，再走保命道具和跟爸妈吵。朋友圈被爸妈看见、电量露馅这类证据确凿的，藏了也没用。</span></li>
+        <li><span class="dot" style="background:#ffd166">诱</span><span><b>马上到手的诱惑</b>：打飞机 <b>Boss 残血</b>、她发的<b>照片加载到 99%</b>、聊天<b>连对触发 10 秒双倍分</b>——好东西就在眼前，脚步声偏偏这时候响起。贪最后一击、贪看照片、贪双倍分，还是关屏装睡，你选；关屏照片就加载失败没了，双倍分也白白流走。脚步照样至少提前 3 秒，关屏必躲过。</span></li>
         <li><span class="dot" style="background:#c084fc">壁</span><span><b>主页壁纸</b>：收集到的照片能在<b>照片墙</b>里点开设为<b>主页背景</b>，也能加入<b>轮换</b>（主页每几秒自动换一张）；<b>金币商店</b>还有<b>限定女神壁纸</b>，买下就能设主页或加入轮换。照片规则：<b>聊天单发永远是单张，九宫格拼接图只发朋友圈</b>；朋友圈上下滑动不会误点开图片，停稳轻点才看大图。</span></li>
         <li><span class="dot" style="background:#2ee6a8">课</span><span><b>学校课堂模式</b>：主页切换到「学校课堂」，你坐在课桌前，<b>老师在讲台上讲课写板书</b>，手机藏在桌下偷玩。<b>粉笔声停了、脚步声沿过道靠近</b>就是老师巡查来了，立刻关屏抬头装听课；<b>看着黑板</b>能瞟见老师走到哪，<b>趴桌下</b>涨分 ×1.6 但只能靠听。被抓瞬间可以把手机<b>塞进桌洞</b>，没躲过去就跟老师对话圆过去。撑满 4 分钟到下课铃，任务按节递增。</span></li>
         <li><span class="dot" style="background:#ffd166">榜</span><span>主页有<b>本地排行榜、成就徽章、连签奖励</b>，不用填任何个人信息。结算会告诉你差几分超上一名、差几张集齐照片——差一点，再来一局。</span></li>
@@ -3018,7 +3026,7 @@ function setImgQuality(v){meta.settings.imgQ=v==="hd"?"hd":"smooth";saveMeta();a
 var PERKS=[
  {id:"powerbank",icon:"宝",rarity:"rare", name:"充电宝",desc:"本夜充电次数 +1，能充满 100%。",descClass:"本节充电次数 +1，能充满 100%。"},
  {id:"headphones",icon:"噪",rarity:"common",name:"降噪耳机",desc:"暴露增速 -15%，屏幕光没那么显眼。"},
- {id:"blanket",icon:"被",rarity:"rare", name:"厚被子",desc:"被抓时藏手机次数 +1（基础每夜 3 次），藏得更稳。",nameClass:"厚外套",descClass:"被抓时塞桌洞次数 +1，塞得更稳。"},
+ {id:"blanket",icon:"被",rarity:"rare", name:"厚被子",desc:"被抓时藏手机次数 +1（基础随难度：简单3/标准2/噩梦1/夜猫1），藏得更稳。",nameClass:"厚外套",descClass:"被抓时塞桌洞次数 +1，塞得更稳。"},
  {id:"hearing",icon:"听",rarity:"rare", name:"灵敏听觉",desc:"脚步/心跳声放大并提前听见：简单关卡效果最强、声音最大，难度越高放大越弱。"},
  {id:"micro", icon:"微",rarity:"common",name:"微光视觉",desc:"耗电 -20%，电量更不容易跌破安全线。"},
  {id:"lastsecond",icon:"秒",rarity:"epic",name:"最后一秒",desc:"极限关屏窗口 +0.3 秒，极限奖励基础 +10。"},
@@ -3059,7 +3067,7 @@ function freshState(){
     pressing:false,armT:0,onTime:0,offT:99,cooldownT:0,flickCount:0,flickT:0,graceT:0,
     hideLeft:3,hideLock:0,chargeLeft:1,charging:false,chargeT:0,chargeFrom:BATT_CAP,
     extremeLock:false,extremeCount:0,slowmo:0,battWarned:false,
-    stepT:0,stepIdx:0,doorShakeT:0,tickT:0,heartT:0,perks:{},pendingNext:null,
+    stepT:0,stepIdx:0,doorShakeT:0,tickT:0,heartT:0,warnSteps:0,lastStepPhaseT:-9,perks:{},pendingNext:null,
     lightVariant:false,lightBurstDone:false,fakePatrol:false,fakeUsed:false,
     posture:"door",flipLock:0,windowPatrol:false,knobDone:false,creakDone:false,
     clothDone:false,windowTapStage:0,ambientT:3,
@@ -3072,10 +3080,10 @@ function freshState(){
     guaranteeChosen:false,resume:false,nightStartScore:0,nightStartPerks:{},
     warnLeft:0,talentId:"",talentApplied:false,briefOrigin:"new",runCounted:false,
     caughtReason:"",won:false,settled:false,dawnReached:false,coinsEarned:0,
-    reviveLeft:2,nightPhotos:[],greedStage:0,greedPhotoDone:false,flashMsg:null,
+    reviveLeft:4,nightPhotos:[],usedArgueQs:[],usedExcuses:[],argueCount:0,greedStage:0,greedPhotoDone:false,flashMsg:null,
     fakeScareT:0,fakeScareStage:0,fakeScareCd:6,nudgeT:0,cliffhanger:"",parentRound:0,
     call:null,callCd:16+Math.random()*14,callsTonight:0,lastHangupAt:-99,lastCloseAt:-99,expoAtClose:0,
-    expoCrisisT:0,expoCrisisTotal:0,escapeShieldT:0,crisisCd:0,morningBatt:null,miniBonusCap:0,inheritBatt:false};
+    escapeShieldT:0,crisisCd:0,summonedWarn:false,trapWarn:null,battSummoned:false,doubleT:0,doubleGrace:0,photoTempt:null,photoTemptCount:0,morningBatt:null,miniBonusCap:0,inheritBatt:false};
 }
 G=freshState();window.GAME=G;window.META=meta;
 /* 模式：卧室夜晚（爸妈查房）/ 学校课堂（老师讲课、桌下玩手机、老师巡查）。
@@ -3113,7 +3121,7 @@ function stats(){
     /* 充电次数：简单无限次；夜猫传奇也无限次（只是充得更慢）；标准 1+充电宝；噩梦只有 1 次 */
     chargeCount:(meta.difficulty==="easy"||meta.difficulty==="wildcat")?Infinity:
       meta.difficulty==="nightmare"?1:1+lv("powerbank"),
-    hideCount:3+lv("blanket")+shopLv("pillowUp"),
+    hideCount:(diff().hideChances==null?3:diff().hideChances)+lv("blanket")+shopLv("pillowUp"), /* 藏手机基础次数：简单3/标准2/噩梦1/夜猫1，词条与道具另加 */
     hideLockTime:Math.max(0.7,1.4-0.3*lv("blanket")),
     extremeWindow:0.3+0.3*lv("lastsecond"),
     extremeBase:50+10*lv("lastsecond"),
@@ -3535,15 +3543,18 @@ var SFX={
   on:function(){tone(880,0.07,"sine",0.1,1320)},
   off:function(){tone(520,0.08,"sine",0.09,300)},
   /* 连贪不发提示音：升档/每秒滴答全删，安静听脚步、心跳和风声，倍率只看顶部连贪条 */
-  step:function(v,drag){v=Math.min(0.9,v);
-    /* 真实脚步：脚跟先落（闷响）+ 脚掌跟上（沙沙），每步地面/力度都不同，不再咚咚 */
+  step:function(v,drag){v=Math.min(1.0,v);
+    /* 真实脚步：脚跟先落（闷响）+ 鞋底敲击脆响 + 脚掌沙沙，每步地面/力度都不同。
+       中高频成分是给手机外放留的——纯低频闷响在小喇叭上等于没声，玩家反馈听不见。 */
     var surf=Math.random(),left=(SFX._foot=!SFX._foot);
-    var heelF=surf<0.4?520:(surf<0.75?760:1050);        /* 木地板/瓷砖/地毯 */
-    var jitter=0.85+Math.random()*0.35;
-    noiseBurst(0.09,v*0.85*jitter,heelF*(left?0.92:1.08));            /* 脚跟 */
-    noiseBurst(drag?0.3:0.13,v*(drag?0.55:0.42)*jitter,heelF*1.9,0.055+Math.random()*0.03); /* 脚掌/拖鞋沙沙 */
-    if(surf<0.4&&Math.random()<0.4)tone(120+Math.random()*60,0.16,"triangle",v*0.16,80);   /* 木地板轻响 */
-    if(drag)noiseBurst(0.34,v*0.3,620,0.12);},            /* 拖沓的拖地声 */
+    var heelF=surf<0.4?620:(surf<0.75?900:1200);        /* 木地板/瓷砖/地毯 */
+    var jitter=0.88+Math.random()*0.28;
+    noiseBurst(0.1,v*0.95*jitter,heelF*(left?0.92:1.08));             /* 脚跟 */
+    noiseBurst(0.05,v*0.5*jitter,2400,0.012);                          /* 鞋底敲击脆响，外放也听得见 */
+    tone(left?330:365,0.09,"triangle",v*0.34,190);                     /* 脚掌中频闷响，补小喇叭低频短板 */
+    noiseBurst(drag?0.3:0.13,v*(drag?0.55:0.45)*jitter,heelF*1.9,0.055+Math.random()*0.03); /* 脚掌/拖鞋沙沙 */
+    if(surf<0.4&&Math.random()<0.4)tone(140+Math.random()*60,0.16,"triangle",v*0.18,90);   /* 木地板轻响 */
+    if(drag)noiseBurst(0.34,v*0.32,720,0.12);},            /* 拖沓的拖地声 */
   lightSwitch:function(){noiseBurst(0.04,0.3,3200);tone(2100,0.05,"square",0.08,1400);
     tone(120,0.5,"sawtooth",0.012,120,0.05)}, /* 开关咔哒 + 灯管电流嗡鸣：门缝光亮起 */
   knock:function(v){v=v||1;
@@ -3564,8 +3575,8 @@ var SFX={
   battWarn:function(){tone(988,0.1,"square",0.08);tone(988,0.1,"square",0.08,null,0.16)},
   heart:function(v){v=Math.min(0.85,v);
     /* 心跳：咚-咚双搏，低沉贴耳，和脚步的沙沙声完全分开 */
-    tone(58,0.16,"sine",v,34);tone(132,0.1,"triangle",v*0.55,88);
-    tone(50,0.14,"sine",v*0.78,32,0.17);tone(116,0.09,"triangle",v*0.42,80,0.17)},
+    tone(58,0.16,"sine",v,34);tone(150,0.1,"triangle",v*0.72,95);
+    tone(50,0.14,"sine",v*0.78,32,0.17);tone(134,0.09,"triangle",v*0.55,86,0.17)},
   doorCreak:function(v){tone(330,0.55,"sawtooth",0.02*(v||1),175);
     tone(540,0.42,"sawtooth",0.011*(v||1),385,0.13);noiseBurst(0.3,0.014*(v||1),1400)},
   knob:function(v){v=v||1;tone(1850,0.045,"square",0.03*v,1250);noiseBurst(0.04,0.05*v,3200);
@@ -3704,14 +3715,14 @@ function plugHum(on){if(!audio())return;
 /* ============ 难度/商店配置 ============ */
 /* 暗难度分档：被抓次数 / 心跳脚步声 / 充电次数按难度递减；词条所有难度第一夜都给弱的，往后越来越强 */
 var DIFFS={
-  easy:{name:"简单",warnMul:1.65,expoMul:0.55,scoreMul:0.8,coinMul:0.8,lives:2,reviveChances:2,soundMul:2.9,stepFloor:0.13,heartFloor:0.14,chargeTimeMul:0.85,battDrain:0.40,
-    desc:"简单篇共 16 章。闭眼过第一章：巡逻慢、暴露涨得慢、脚步心跳声最大最容易发觉；第一章小美小明打头、苏晴偷偷在线，之后每章找你的人、剧情、照片、朋友圈都不同；第4章起加朋友圈任务，第6章起加小说；每夜4分钟，分数上限略低；暴露拉满及时关屏约 85% 能逃；被抓有 2 次狡辩机会跟爸妈吵，问答反应时间最长；耗电偏快记得充电（无限次、充得快）。分数与金币略少"},
-  normal:{name:"标准",warnMul:1,expoMul:1,scoreMul:1,coinMul:1,lives:1,reviveChances:2,soundMul:1.75,stepFloor:0.07,heartFloor:0.08,chargeTimeMul:1,battDrain:0.36,
-    desc:"标准篇共 10 章，独立剧情。原汁原味的深夜攻防：每章找你的人不同，聊天人数和朋友圈、小说任务随章节递增；每夜4分钟到天亮，任务做完可睡觉通关或继续刷分，每夜有分数上限，脚步心跳声清楚；暴露拉满及时关屏/挂断约 70% 不被抓；被抓有 2 次复活机会跟爸妈吵，吵输清空本夜收集；声音正常，每夜充电 1 次（充电宝 +1）"},
-  nightmare:{name:"噩梦",warnMul:0.95,expoMul:1.15,scoreMul:1.7,coinMul:1.7,lives:1,reviveChances:1,soundMul:1.3,stepFloor:0.05,heartFloor:0.055,chargeTimeMul:1.05,battDrain:0.42,
-    desc:"噩梦篇共 8 章，独立剧情。难度系数 ×1.7，她来得勤但速度已放缓、脚步声听得清；每章聊 3 人加朋友圈和小说，且必须含今晚主线；每夜4分钟，分数上限更高；【噩梦专属】苏晴教室、顾晚健身房朋友圈照片；脚步心跳声更弱、灵敏听觉词条放大也更弱；暴露拉满及时关屏约 55% 能逃；被抓只有 1 次复活机会吵赢爸妈；每夜只能充电 1 次。分数与金币大幅提升"},
-  wildcat:{name:"夜猫传奇",warnMul:0.6,expoMul:1.45,scoreMul:2.2,coinMul:2.2,lives:1,reviveChances:0,soundMul:0.82,stepFloor:0.022,heartFloor:0.028,chargeTimeMul:1.35,battDrain:0.46,
-    desc:"夜猫传奇共 6 章，独立剧情。最难。每章必须聊完夜猫，往后加人数、朋友圈和小说；每夜4分钟，分数上限最高；【夜猫传奇专属】夜猫全线恐怖暧昧剧情 + 她的专属照片，另含噩梦专属朋友圈；脚步心跳声最弱、灵敏听觉词条放大也最弱；暴露拉满及时关屏约 40% 能逃；没有免费复活，被抓只能靠买的复活币/保命道具；充电无限次但充得更慢"}
+  easy:{name:"简单",warnMul:1.65,expoMul:0.55,scoreMul:0.8,coinMul:0.8,lives:2,reviveChances:4,hideChances:3,soundMul:2.9,stepFloor:0.15,heartFloor:0.15,chargeTimeMul:0.85,battDrain:0.40,
+    desc:"简单篇共 16 章。闭眼过第一章：巡逻慢、暴露涨得慢、脚步心跳声最大最容易发觉；第一章小美小明打头、苏晴偷偷在线，之后每章找你的人、剧情、照片、朋友圈都不同；第4章起加朋友圈任务，第6章起加小说；每夜4分钟，分数上限略低；暴露拉满会把她招来，听见脚步关屏装睡就能躲过；被抓有 4 次狡辩机会跟爸妈吵，每句 12 秒，藏手机 3 次；耗电偏快记得充电（无限次、充得快）。分数与金币略少"},
+  normal:{name:"标准",warnMul:1,expoMul:1,scoreMul:1,coinMul:1,lives:1,reviveChances:3,hideChances:2,soundMul:1.9,stepFloor:0.10,heartFloor:0.10,chargeTimeMul:1,battDrain:0.36,
+    desc:"标准篇共 10 章，独立剧情。原汁原味的深夜攻防：每章找你的人不同，聊天人数和朋友圈、小说任务随章节递增；每夜4分钟到天亮，任务做完可睡觉通关或继续刷分，每夜有分数上限，脚步心跳声清楚；暴露拉满会把她招来，听见脚步关屏/挂断装睡就能躲过；被抓有 3 次复活机会跟爸妈吵，每句 10 秒，藏手机 2 次，吵输清空本夜收集；声音正常，每夜充电 1 次（充电宝 +1）"},
+  nightmare:{name:"噩梦",warnMul:0.95,expoMul:1.15,scoreMul:1.7,coinMul:1.7,lives:1,reviveChances:2,hideChances:1,soundMul:1.55,stepFloor:0.085,heartFloor:0.075,chargeTimeMul:1.05,battDrain:0.42,
+    desc:"噩梦篇共 8 章，独立剧情。难度系数 ×1.7，她来得勤但速度已放缓、脚步声听得清；每章聊 3 人加朋友圈和小说，且必须含今晚主线；每夜4分钟，分数上限更高；【噩梦专属】苏晴教室、顾晚健身房朋友圈照片；脚步心跳声更弱、灵敏听觉词条放大也更弱；暴露拉满会把她招来，脚步更轻但听得见，关屏装睡就能躲过；被抓有 2 次复活机会吵赢爸妈，每句 8 秒，藏手机 1 次；每夜只能充电 1 次。分数与金币大幅提升"},
+  wildcat:{name:"夜猫传奇",warnMul:0.6,expoMul:1.45,scoreMul:2.2,coinMul:2.2,lives:1,reviveChances:1,hideChances:1,soundMul:1.15,stepFloor:0.065,heartFloor:0.05,chargeTimeMul:1.35,battDrain:0.46,
+    desc:"夜猫传奇共 6 章，独立剧情。最难。每章必须聊完夜猫，往后加人数、朋友圈和小说；每夜4分钟，分数上限最高；【夜猫传奇专属】夜猫全线恐怖暧昧剧情 + 她的专属照片，另含噩梦专属朋友圈；脚步心跳声最弱、灵敏听觉词条放大也最弱；暴露拉满会把她招来，脚步最轻但听得见，关屏装睡就能躲过；被抓只有 1 次狡辩机会，每句 6 秒，藏手机 1 次；再被抓只能靠买的复活币/保命道具；充电无限次但充得更慢"}
 };
 function cueMul(){return diff().soundMul*devCfg().soundMul}
 /* 灵敏听觉词条放大：简单关卡效果最强、声音最大，难度越高放大越弱 */
@@ -3728,27 +3739,15 @@ function diff(){return DIFFS[meta.difficulty]||DIFFS.normal}
 function isClassHard(){return meta.difficulty==="wildcat"&&(meta.mode==="classroom"||isClass())}
 function diffName(){return isClassHard()?"课间心跳":(DIFFS[meta.difficulty]||DIFFS.normal).name}
 function diffDesc(){return isClassHard()
-  ?"课间心跳共 6 章，独立剧情。最难。每章必须聊完主线晨曦（新来的转学生，坐你前排），往后加人数、朋友圈和小说；每节4分钟，分数上限最高；老师巡查最勤、脚步声最弱，暴露拉满及时关屏约 40% 能逃；没有免费复活，被抓只能靠买的复活币/保命道具；充电无限次但充得更慢"
+  ?"课间心跳共 6 章，独立剧情。最难。每章必须聊完主线晨曦（新来的转学生，坐你前排），往后加人数、朋友圈和小说；每节4分钟，分数上限最高；老师巡查最勤、脚步声最弱，暴露拉满会把她招来，脚步最轻但听得见，关屏装睡就能躲过；被抓只有 1 次狡辩机会，每句 6 秒，塞桌洞 1 次；再被抓只能靠买的复活币/保命道具；充电无限次但充得更慢"
   :diff().desc}
 function contactName(c){return (c&&c.id==="yemao"&&isClass())?"晨曦":(c?c.name:"")}
 function contactTag(c){return (c&&c.id==="yemao"&&isClass())?"课间心跳 · 新来的转学生":(c?c.tag:"")}
-/* 暴露逃脱判定：反应得过来及时关屏/挂断/藏手机，就有概率不被抓。
-   标准约 70%，简单更高、噩梦/夜猫更低，夜越深越低；关得越快加成越高。 */
-function escapeChance(fastBonus){
-  var base=meta.difficulty==="easy"?0.85:meta.difficulty==="nightmare"?0.55:
-    meta.difficulty==="wildcat"?0.40:0.70;
-  var ch=base-(stageInBand(G.night)-1)*0.025+(fastBonus||0);
-  return Math.max(0.25,Math.min(0.92,ch));
-}
-function crisisWindow(){
-  var base=meta.difficulty==="easy"?1.7:meta.difficulty==="nightmare"?0.95:
-    meta.difficulty==="wildcat"?0.75:1.25;
-  return Math.max(0.55,base-(stageInBand(G.night)-1)*0.05);
-}
 function parentTimeMs(){
-  var base=meta.difficulty==="easy"?12000:meta.difficulty==="nightmare"?6000:
-    meta.difficulty==="wildcat"?4500:8500;
-  return Math.max(3500,base-(stageInBand(G.night)-1)*400);
+  /* 狡辩每句限时：简单12秒、标准10秒、噩梦8秒、夜猫传奇/课间心跳6秒。
+     不随章节缩短，难度靠题目迷惑性，不靠手速。 */
+  return meta.difficulty==="easy"?12000:meta.difficulty==="nightmare"?8000:
+    meta.difficulty==="wildcat"?6000:10000;
 }
 function parentCount(){
   return meta.difficulty==="easy"?4:(meta.difficulty==="normal"?5:6);
@@ -3998,7 +3997,7 @@ function snapshot(){
     chatRounds:JSON.parse(JSON.stringify(G.chatRounds||{})),storyOffset:G.storyOffset||0,
     momActs:G.momActs||0,novelChaps:G.novelChaps||0,novelChapOpen:!!G.novelChapOpen,novelPerkGranted:!!G.novelPerkGranted,
     nightStartPerks:JSON.parse(JSON.stringify(G.nightStartPerks||{})),
-    reviveLeft:G.reviveLeft,nightPhotos:(G.nightPhotos||[]).slice(),cliffhanger:G.cliffhanger||"",
+    reviveLeft:G.reviveLeft,nightPhotos:(G.nightPhotos||[]).slice(),usedArgueQs:(G.usedArgueQs||[]).slice(),usedExcuses:(G.usedExcuses||[]).slice(),argueCount:G.argueCount||0,cliffhanger:G.cliffhanger||"",
     phase:G.phase,lastClear:G.lastClear||null,pendingNext:G.pendingNext||null,morningBatt:G.morningBatt==null?null:G.morningBatt,miniBonusCap:G.miniBonusCap||0,inheritBatt:!!G.inheritBatt,difficulty:meta.difficulty,chapter:stageInBand(G.night),
     coins:meta.coins,date:Date.now()};
 }
@@ -4061,8 +4060,12 @@ function restore(snap){
   G.hideLeft=(snap.hideLeft==null?st.hideCount:snap.hideLeft);
   G.chargeLeft=(meta.difficulty==="easy"||meta.difficulty==="wildcat")?Infinity:(snap.chargeLeft==null?st.chargeCount:snap.chargeLeft);
   G.warnLeft=(snap.warnLeft==null?Math.max(0,diff().lives-1):snap.warnLeft);
-  G.reviveLeft=Math.min(2,snap.reviveLeft==null?diff().reviveChances:snap.reviveLeft); /* 狡辩每夜最多 2 次，第三次直接抓 */
+  G.reviveLeft=Math.max(0,Math.min(diff().reviveChances,snap.reviveLeft==null?diff().reviveChances:snap.reviveLeft)); /* 复活机会：简单4/标准3/噩梦2/夜猫1；旧存档剩余次数原样保留 */
   G.nightPhotos=snap.nightPhotos||[];G.cliffhanger=snap.cliffhanger||"";
+  /* 旧存档没有狡辩记录字段时补空，不影响金币/收集/进度 */
+  G.usedArgueQs=Array.isArray(snap.usedArgueQs)?snap.usedArgueQs.filter(function(x){return typeof x==="string"}).slice(-40):[];
+  G.usedExcuses=Array.isArray(snap.usedExcuses)?snap.usedExcuses.filter(function(x){return typeof x==="string"}).slice(-40):[];
+  G.argueCount=Math.max(0,Math.min(9,snap.argueCount|0));
   G.lastClear=snap.lastClear||null;G.pendingNext=snap.pendingNext||null;G.morningBatt=snap.morningBatt==null?null:snap.morningBatt;G.miniBonusCap=snap.miniBonusCap||0;G.inheritBatt=!!snap.inheritBatt;
   if(snap.phase==="clearChoice"||snap.phase==="perk"||snap.phase==="clear")G.phase=snap.phase;
   G.talentId=snap.talentId||"";G.talentApplied=!!snap.talentApplied;
@@ -4126,15 +4129,15 @@ function showNightBrief(n,origin){
       "噩梦/夜猫传奇有专属朋友圈照片，夜猫全线剧情是<b>夜猫传奇专属</b>，选对应难度解锁（照片墙里标了「专属」）。")+"<br>"+
     "声音："+(meta.difficulty==="easy"?"简单关卡<b>脚步心跳声最大</b>，手机外放也能听见，灵敏听觉词条效果也最强":
       meta.difficulty==="normal"?"脚步心跳声清楚，戴耳机更稳，灵敏听觉词条能明显放大":
-      meta.difficulty==="nightmare"?"脚步心跳声<b>更弱</b>，灵敏听觉词条放大也更弱，要屏住呼吸听":"脚步心跳声<b>最弱</b>，灵敏听觉词条放大也最弱，几乎要贴着听")+"<br>"+
+      meta.difficulty==="nightmare"?"脚步心跳声<b>更弱</b>，灵敏听觉词条放大也更弱，要屏住呼吸听":"脚步心跳声<b>最弱</b>，灵敏听觉词条放大也最弱，要竖起耳朵听——但她到门口前一定有脚步声")+"<br>"+
     "难度：<b>"+diffName()+"</b><br>"+
-    "被抓判定：被抓瞬间先二选一，<b>藏手机进被子</b>消耗 1 次更稳（每夜 3 次，"+(meta.difficulty==="easy"?"<b>简单藏稳过，她不查被子</b>":"约 "+Math.round(hideChance()*100)+"% 躲过去")+"），<b>不藏装睡硬扛</b>拼概率（约 "+Math.round(noHideChance()*100)+"%）；没躲过去再靠道具和吵架。"+(d.reviveChances>0?"被抓有 <b>"+d.reviveChances+" 次复活机会</b>跟爸妈对话吵，<b>选对回复加分、选错扣分</b>，吵赢保住今晚收集，吵输清空本夜照片和聊天":"<b>没有免费复活</b>，被抓只能靠买的复活币/保命道具")+"<br>"+
+    "被抓判定：被抓瞬间先二选一，<b>藏手机进被子</b>消耗 1 次更稳（每夜 "+stats().hideCount+" 次，"+(meta.difficulty==="easy"?"<b>简单藏稳过，她不查被子</b>":"约 "+Math.round(hideChance()*100)+"% 躲过去")+"），<b>不藏装睡硬扛</b>拼概率（约 "+Math.round(noHideChance()*100)+"%）；没躲过去再靠道具和吵架。"+(d.reviveChances>0?"被抓有 <b>"+d.reviveChances+" 次复活机会</b>跟爸妈对话吵，<b>选对回复加分、选错扣分</b>，吵赢保住今晚收集，吵输清空本夜照片和聊天":"<b>没有免费复活</b>，被抓只能靠买的复活币/保命道具")+"<br>"+
     "上瘾提醒：<b>贪越久她越暧昧</b>，连贪 ×2 她主动发话、×2.5 发单张照片、×3 发限时闪照，松手就断章。手机里还有<b>朋友圈</b>（九宫格只发朋友圈，聊天单发是单张），点赞评论收集照片进照片墙（共 "+PHOTOS.length+" 张），收集照还能设<b>主页壁纸轮换</b>。小心<b>假突脸</b>：脚步和门把手都可能是猫。<br>"+
     "电话好感：女生和兄弟会<b>打语音电话</b>来，接通好感涨、她更常发单张照片；拒绝会被质问，<b>选对借口圆过去好感涨、圆不过好感降</b>。通话声音大，<b>更容易招来巡查</b>，听见脚步赶紧挂断关屏。<br>"+
-    "暴露判定：暴露拉满不直接被抓，<b>及时关屏/挂断就有机会逃</b>（"+diffName()+"约 <b>"+Math.round(escapeChance(0)*100)+"%</b>，夜越深越低，关得越快越高）；一直亮屏或通话到她进门才大概率被抓。<br>"+
+    "暴露判定：暴露拉满不会直接被抓，只会把她招来——<b>脚步声至少提前 3 秒响起</b>（难度越高脚步越轻，但一定听得见），预警里关屏/挂断装睡必躲过；听到脚步还一直亮屏或通话到她进门，才会被抓。<br>"+
     "声音："+(meta.difficulty==="easy"?"<b>脚步声和心跳声都很大</b>，听见声音变大就松手关屏装睡，很好判断":
       meta.difficulty==="normal"?"心跳脚步声正常，戴耳机听":
-      meta.difficulty==="nightmare"?"心跳脚步声<b>更弱</b>，要屏住呼吸听":"心跳脚步声<b>最弱</b>，几乎听不见")+"<br>"+
+      meta.difficulty==="nightmare"?"心跳脚步声<b>更弱</b>，要屏住呼吸听":"心跳脚步声<b>最弱</b>，要竖起耳朵，但到门口一定听得见")+"<br>"+
     "词条："+(n===1&&!G.guaranteeChosen?"点开始后先<b>全屏三选一</b>开局词条，效果弱一点，先熟悉节奏；撑过每一夜再选，<b>夜越深稀有度越高、效果越强</b>":"撑过这一夜后<b>全屏三选一</b>词条，夜越深稀有度越高、效果越强")+"<br>"+
     "今晚目标（说人话）：<b>"+taskSummaryFor(n)+"</b>。点开一个人，点手机里的回复发出去，她回你了再点下一条；主线回满 3 次、其他人回满 2 次显示<b>「已聊完 · 晚安」</b>，就是这个人聊完了，返回换下一个人"+
     (mustId?"，其中必须包含 <b>"+(mustId==="yemao"?"夜猫":"今晚主线 "+contactById(mustId).name)+"</b>":"")+
@@ -4186,7 +4189,8 @@ function briefBack(){
     /* 中途简报返回：先存档，继续存档能回到这一夜 */
     if(!G.resume){if(!G.inheritBatt)G.battery=BATT_CAP;G.exposure=0;G.wave=0;G.nightTimeLeft=NIGHT_SECONDS;
       G.hideLeft=stats().hideCount;G.chargeLeft=stats().chargeCount;
-      G.warnLeft=0;G.reviveLeft=diff().reviveChances;G.nightPhotos=[];G.checksDone=0}
+      G.warnLeft=0;G.reviveLeft=diff().reviveChances;G.nightPhotos=[];G.usedArgueQs=[];G.usedExcuses=[];G.argueCount=0;
+    G.doubleT=0;G.doubleGrace=0;G.photoTempt=null;G.photoTemptCount=0;G.battSummoned=false;G.checksDone=0}
     G.phase="brief";autosave();goHome();
   }
 }
@@ -4210,14 +4214,15 @@ function beginNight(){
     G.momActs=0;G.novelChaps=0;G.novelChapOpen=false;G.novelPerkGranted=false;
     G.nightTimeLeft=NIGHT_SECONDS;G.dawnFail=false;G.nightStartScore=G.score;
     G.hideLeft=st.hideCount;G.chargeLeft=st.chargeCount;
-    G.warnLeft=0;G.reviveLeft=diff().reviveChances;G.nightPhotos=[];
+    G.warnLeft=0;G.reviveLeft=diff().reviveChances;G.nightPhotos=[];G.usedArgueQs=[];G.usedExcuses=[];G.argueCount=0;
+    G.doubleT=0;G.doubleGrace=0;G.photoTempt=null;G.photoTemptCount=0;G.battSummoned=false;
   }
   G.dawnDone=false;
   refreshMomentsForNight(resume); /* 每夜新动态；通关最后一夜再进来也更新 */
   G.battWarned=G.battery<SAFE_BATT;
   G.hideLock=0;G.charging=false;G.holding=false;G.graceT=0;G.holdTime=0;G.tier=0;G.extremeLock=false;G.backEggCd=0;G.broT=14;
   G.paused=false;G.flipLock=0;G.slowmo=0;hide("pauseOverlay");markInRun();
-  G.call=null;G.callCd=16+Math.random()*14;G.callsTonight=0;G.expoCrisisT=0;G.escapeShieldT=0;G.crisisCd=0;
+  G.call=null;G.callCd=16+Math.random()*14;G.callsTonight=0;G.summonedWarn=false;G.trapWarn=null;G.escapeShieldT=0;G.crisisCd=0;
   scene.classList.remove("crisis");renderCallPanel();
   clearHoldPointers();G.armT=0;G.cooldownT=0;G.offT=99;
   scene.className="";scene.id="scene";scene.classList.toggle("backMode",G.posture==="back");plugHum(false);
@@ -4270,11 +4275,35 @@ function beginCalm(){
   scene.classList.remove("checking","caughtScene","windowChecking","windowNear");
   var ws=$("windowShadow");ws.style.opacity=0;ws.style.transform="translateX(-160%)";
   setDoor(null,0);setStatus("夜深了…");
+  /* 招来的巡查查完/路过：暴露回落到安全线下，冷却内不重复招人 */
+  if(G.summonedWarn){G.summonedWarn=false;G.crisisCd=Math.max(G.crisisCd||0,4);
+    G.exposure=Math.min(G.exposure,68);scene.classList.remove("crisis")}
+  G.trapWarn=null;G.momentTrapPending=false;
+  /* 照片赌局结算：预警里关过屏，照片加载失败没了；全程亮屏撑到她查完，照片到手 */
+  if(G.photoTempt&&G.photoTempt.stage==="gamble"){
+    var _pt2=G.photoTempt;G.photoTempt=null;_pt2.msg.loading=false;
+    if(_pt2.closedDuring){
+      _pt2.msg.kind="her";_pt2.msg.img=false;_pt2.msg.loadFailed=true;
+      _pt2.msg.text="照片加载失败了…刚才信号不好，下次再发你看";
+    }else{
+      _pt2.msg.kind="img";_pt2.msg.img=true;
+      var _r2=scene.getBoundingClientRect();
+      floatScore("照片加载好了",_r2.width*0.36,_r2.height*0.3,"#ff9db1");tone(988,0.14,"triangle",0.12);
+    }
+    if(G.openContact===_pt2.id&&G.phoneTab==="chat")renderThread();
+  }
   autosave();
 }
 function beginWarning(){
-  G.phase="warning";G.phaseDur=warnDuration(curPatrol())*diff().warnMul/Math.max(0.1,devCfg().patrolMul);
-  G.phaseT=0;G.stepT=0.05;G.stepIdx=0;G.heartT=0;
+  G.phase="warning";
+  /* 抓人前置条件（所有难度、卧室课堂一致，天赋/词条/道具都不能绕过）：
+     预警至少 3 秒，脚步声提前可听见（难度越高越轻，但有可听下限），
+     伴随门缝光/黑影/敲门/门把手等 cues；预警内关屏装睡必躲过，
+     只有预警结束仍亮屏/通话才进入抓人判定。 */
+  var minWarn=meta.difficulty==="easy"?3.6:meta.difficulty==="nightmare"?3.1:
+    meta.difficulty==="wildcat"?3.0:3.3;
+  G.phaseDur=Math.max(minWarn,warnDuration(curPatrol())*diff().warnMul/Math.max(0.1,devCfg().patrolMul));
+  G.phaseT=0;G.stepT=0.05;G.stepIdx=0;G.heartT=0;G.warnSteps=0;G.lastStepPhaseT=-9;
   var winP=meta.difficulty==="wildcat"?0.45:(curChapter()===1?(G.wave===0?0:0.18):curChapter()===2?0.25:curChapter()===3?0.32:0.38);
   G.windowPatrol=Math.random()<winP;
   G.lightVariant=!G.windowPatrol&&Math.random()<1/3;G.lightBurstDone=false;
@@ -4286,13 +4315,28 @@ function beginWarning(){
   }
   setDoor("#ffd9a0",0);setStatus("夜深了…");
 }
+/* 暴露拉满/电量告急/朋友圈被看见：都不直接抓人，只把巡查招来（或让已在路上的她
+   保证还剩至少 3 秒脚步预警）。抓人判定只发生在预警结束的 entryCheck。 */
+function summonPatrol(msg,quiet){
+  G.summonedWarn=true;
+  if(quiet)vibrate(40);
+  else{scene.classList.add("crisis");vibrate([90,50,90]);SFX.battWarn()}
+  if(msg){var r=scene.getBoundingClientRect();
+    floatScore(msg,r.width*0.28,r.height*0.3,"#ff5d6c")}
+  if(G.phase==="calm")beginWarning();
+  else if(G.phase==="warning"&&G.phaseDur-G.phaseT<3){
+    G.phaseDur=G.phaseT+3; /* 从现在起至少 3 秒：脚步重新由远及近，门声/光影 cues 重走一遍 */
+    G.knobDone=false;G.creakDone=false;G.knockDone=false;G.clothDone=false;
+    G.windowTapStage=Math.min(G.windowTapStage||0,1);G.lightBurstDone=false;
+  }
+}
 function entryCheck(){
   hide("imgViewer");
   if(G.fakePatrol){
     G.fakePatrol=false;setDoor(null,0);
-    SFX.cloth(0.8);SFX.step(0.05,curPatrol().drag);
-    setTimeout(function(){SFX.step(0.03,curPatrol().drag)},420);
-    setTimeout(function(){SFX.step(0.015,curPatrol().drag)},880);
+    SFX.cloth(0.8);SFX.step(0.14*cueMul(),curPatrol().drag);
+    setTimeout(function(){SFX.step(0.09*cueMul(),curPatrol().drag)},420);
+    setTimeout(function(){SFX.step(0.055*cueMul(),curPatrol().drag)},880);
     beginCalm();return;
   }
   G.checksDone=(G.checksDone||0)+1; /* 只内部记数，买了「牢记查房次数」才显示 */
@@ -4300,9 +4344,9 @@ function entryCheck(){
   if(viaWindow){SFX.windowSlide();SFX.doorCreak(0.7)}else{SFX.door();SFX.doorCreak(1.2)}
   if(G.charging)return caught(viaWindow?"充电线还插着，窗外那张脸正贴在玻璃上看着。":"充电线还插着，她推门正好看见。");
   if(G.battery<SAFE_BATT)return caught(G.battery<50?"电量只剩 "+G.battery.toFixed(1)+"%，低得没法解释，她一眼识破。":"电量异常。现在只剩 "+G.battery.toFixed(1)+"%，跌破了 60% 安全线，她一眼识破。");
-  /* 判定（新规则）：不再有暴露硬门槛。反应得过来、进门前关了屏（或挂了电话），
-     就算暴露 100% 也按逃脱概率判定（标准约 70% 不被抓，难度/夜数越高越低）；
-     一直亮屏或一直通话到她进门，才大概率被抓。 */
+  /* 判定：预警至少 3 秒脚步声已响过。预警内关屏/挂断装睡必躲过，不掷概率；
+     只有预警结束仍亮屏或通话，才按暴露折算被抓率。充电线/电量是状态证据，照抓。 */
+  var trap=G.trapWarn;G.trapWarn=null;G.momentTrapPending=false;
   var lit=G.holding||(G.pressing&&G.armT>0.15);
   var onCall=!!(G.call&&(G.call.stage==="ring"||G.call.stage==="talk"));
   var closeCall=false;
@@ -4318,20 +4362,19 @@ function entryCheck(){
     /* 没反应过来：亮屏按暴露折算被抓率（无硬门槛，封顶 95%），通话再加码 */
     var caughtP=Math.min(0.95,Math.max(0.4,G.exposure/100)+(onCall?0.18:0));
     if(Math.random()<caughtP)
-      return caught(onCall&&!lit?"通话声没停，她推门就听见你在跟人说话。":
+      return trap?caught(trap.reason,{who:trap.who,action:trap.action}):
+        caught(onCall&&!lit?"通话声没停，她推门就听见你在跟人说话。":
         viaWindow?"她贴上窗户的瞬间屏幕还亮着，被抓个正着。":"进门瞬间屏幕还亮着，被抓个正着。");
     closeCall=true;G.exposure=Math.min(100,G.exposure+18);
-  }else if(G.escapeShieldT<=0){
-    /* 刚关屏/刚挂断就进门：最后一刻反应过来，按逃脱概率判定，只判一次 */
+  }else{
+    /* 预警内关屏/挂断装睡：必躲过。听到脚步还贪才抓，听话关屏不许被概率坑。 */
     var recentClose=(G.time-G.lastCloseAt<=1.1&&G.expoAtClose>=80);
     var recentHangup=(G.time-G.lastHangupAt<=1.3);
-    if(recentClose||recentHangup){
-      if(Math.random()>=escapeChance(0.03))
-        return caught(recentHangup?"电话刚挂断，她就推门进来，余音还没散。":"关屏慢了半拍，屏幕余光被她逮个正着。");
+    if(recentClose||recentHangup||G.summonedWarn){
       closeCall=true;G.escapes=(G.escapes||0)+1;meta.escapes=(meta.escapes||0)+1;saveMeta();
       unlockAch("escape70");
       var _r=scene.getBoundingClientRect();
-      floatScore("千钧一发，逃过一劫",_r.width*0.26,_r.height*0.34,"#2ee6a8");
+      floatScore("千钧一发，躲过去了",_r.width*0.26,_r.height*0.34,"#2ee6a8");
     }
   }
   if(G.call)endCall("interrupted"); /* 她进来了，电话被迫中断 */
@@ -4359,7 +4402,7 @@ function afterCheck(){
 }
 function stopNightActivity(){
   G.holding=false;G.graceT=0;G.pressing=false;G.charging=false;
-  G.expoCrisisT=0;scene.classList.remove("crisis","checking","windowChecking","windowNear","playingScene","chargingScene");
+  G.summonedWarn=false;G.trapWarn=null;scene.classList.remove("crisis","checking","windowChecking","windowNear","playingScene","chargingScene");
   clearHoldPointers();plugHum(false);
   $("chargeScreen").classList.remove("show");
   phoneWrap.classList.remove("chargingPhone","hiddenPhone","on");
@@ -4442,7 +4485,7 @@ function prepareNextNight(){
   G.fakeUsed=false;G.nightPhotos=[];G.cliffhanger=G.cliffhanger||"";
   var st=stats();
   G.hideLeft=st.hideCount;G.chargeLeft=st.chargeCount;
-  G.warnLeft=0;G.reviveLeft=diff().reviveChances;
+  G.warnLeft=0;G.reviveLeft=diff().reviveChances;G.usedArgueQs=[];G.usedExcuses=[];G.argueCount=0;
   G.holding=false;G.graceT=0;G.holdTime=0;G.tier=0;G.call=null;G.callsTonight=0;
   rotatePhoneForNight();G.phoneNight=G.night;
   ensureMomentsAvailable();
@@ -4668,7 +4711,7 @@ function consumeProtection(reason){
 }
 function spareCaught(label,color){
   G.holding=false;G.graceT=0;G.charging=false;clearHoldPointers();plugHum(false);
-  G.hideLock=0;G.flipLock=0;G.extremeLock=false;G.expoCrisisT=0;G.pressing=false;G.armT=0;
+  G.hideLock=0;G.flipLock=0;G.extremeLock=false;G.summonedWarn=false;G.trapWarn=null;G.pressing=false;G.armT=0;
   scene.classList.remove("crisis");
   $("chargeScreen").classList.remove("show");
   phoneWrap.classList.remove("chargingPhone","hiddenPhone","on");
@@ -4712,19 +4755,24 @@ function caught(reason,trapInfo){
       .replace(/冲进来抓手机/g,"走到你桌边抓手机");
   }
   if(G.phase==="caught"||G.phase==="finished")return;
+  if(G.photoTempt&&G.photoTempt.stage==="gamble"){
+    G.photoTempt.msg.loading=false;G.photoTempt.msg.kind="her";G.photoTempt.msg.img=false;
+    G.photoTempt.msg.loadFailed=true;G.photoTempt.msg.text="照片加载失败了…";
+    G.photoTempt=null;
+  }
   G.caughtTrap=trapInfo||null;
   if(devCfg().invincible){spareCaught("无敌 · 放过一次","#2ee6a8");return}
   /* 藏手机是被抓瞬间的复活机会：先抉择藏/不藏，没躲过去再走道具和吵架。
      朋友圈被爸妈看见、电量/充电线露馅这类证据确凿的，藏了也没用，不给抉择。 */
   G.pendingHideChoice=!trapInfo&&!/电量|充电线|天亮了|下课了/.test(reason);
   if(!G.pendingHideChoice&&consumeProtection(reason))return;
-  /* 复活机会：简单 3 次、标准 2 次、噩梦 1 次、夜猫 0 次（只能买道具）。
-     有机会就跟爸妈对话吵，吵赢保住今晚收集，吵输清空本夜。 */
-  /* 电量露馅：50% 以上还能狡辩，低于 50% 不给狡辩；狡辩总次数每夜最多 2 次 */
+  /* 复活机会：简单 4 次、标准 3 次、噩梦 2 次、夜猫/课间心跳 1 次。
+     有机会就跟爸妈对话吵，吵赢保住今晚收集，吵输清空本夜。
+     电量露馅：50% 以上还能狡辩，低于 50% 不给狡辩。 */
   G.pendingParent=(G.reviveLeft>0&&!(/电量/.test(reason)&&G.battery<50));
   G.phase="caught";G.caughtReason=reason;G.won=false;
   G.holding=false;G.graceT=0;G.charging=false;clearHoldPointers();plugHum(false);
-  G.expoCrisisT=0;scene.classList.remove("crisis");
+  G.summonedWarn=false;G.trapWarn=null;scene.classList.remove("crisis");
   if(G.call){G.call=null;renderCallPanel()}
   $("chargeScreen").classList.remove("show");
   phoneWrap.classList.remove("chargingPhone");
@@ -4833,105 +4881,189 @@ tap($("hideChoiceNo"),function(){resolveHideChoice(false)});
 /* ============ 被抓：跟父母对话，选对加分选错扣分 ============
    不是狂点按钮，是选对的借口。吵赢保住手机和今晚收集；
    吵输删女神微信、清空本夜照片和聊天，剧情推进不下去。 */
+/* 狡辩题库：卧室、课堂各 24 题（16 常规 + 8 追问）。
+   选项都短、看着都像对的，坑在细节：承认时长、说出可核对的假话、
+   前后矛盾、甩锅、顶嘴。每题只有一个站得住的。
+   k 是借口类别：同一晚同一借口用第二遍会被当场拆穿判错；
+   追问题里带 need 的，专盯你上一轮用过的那个借口追问细节。 */
 var PARENT_QS=[
- {who:"妈",q:"这么晚了，你拿着手机在跟谁聊天？",opts:[
-   {t:"同学问作业，明天要交",ok:true},{t:"没谁，就看看时间",ok:false},{t:"女神，她想我了",ok:false}]},
- {who:"爸",q:"屏幕怎么这么烫？玩了多久了？",opts:[
-   {t:"刚拿起来查个单词",ok:true},{t:"玩了一晚上了",ok:false},{t:"手机自己发热的",ok:false}]},
- {who:"妈",q:"电量怎么掉这么多？是不是一直亮着？",opts:[
-   {t:"电池老化了，白天也掉得快",ok:true},{t:"我充着电玩的",ok:false},{t:"不知道，可能是鬼",ok:false}]},
- {who:"爸",q:"明天还要上课，你知道现在几点吗？",opts:[
-   {t:"知道，我这就睡，明天早起背书",ok:true},{t:"还早呢，再玩会儿",ok:false},{t:"几点不重要，快乐重要",ok:false}]},
- {who:"妈",q:"把手机交出来，我看看你聊了什么。",opts:[
-   {t:"都是作业群，你看吧（递过去一半）",ok:true},{t:"不行，这是我的隐私！",ok:false},{t:"我删了，什么都没有",ok:false}]},
- {who:"爸",q:"你眼睛怎么这么红？熬夜熬的吧。",opts:[
-   {t:"刚才揉眼睛了，有点困",ok:true},{t:"看手机看的",ok:false},{t:"想你想的",ok:false}]},
- {who:"妈",q:"刚才被窝里怎么有光？",opts:[
-   {t:"闹钟亮了一下，我定早起的",ok:true},{t:"那是月光",ok:false},{t:"我在被窝里看书",ok:false}]},
- {who:"爸",q:"成绩要是退步，手机就没收，听见没？",opts:[
-   {t:"听见了，我保证不退步",ok:true},{t:"退步就退步呗",ok:false},{t:"没收就没收，我还有平板",ok:false}]},
- {who:"妈",q:"你被窝里怎么这么热？捂什么呢？",opts:[
-   {t:"我怕冷，被子盖厚了",ok:true},{t:"手机在里面发热",ok:false},{t:"我在被窝里做俯卧撑",ok:false}]},
- {who:"爸",q:"刚才我听见你屋里有说话声，谁在说话？",opts:[
-   {t:"我背课文呢，背出声记得牢",ok:true},{t:"跟女神打电话呢",ok:false},{t:"你听错了，是风声",ok:false}]},
- {who:"妈",q:"你枕头底下藏的什么？拿出来我看看。",opts:[
-   {t:"眼罩，戴着睡得香",ok:true},{t:"手机，你别碰",ok:false},{t:"藏的零食，怕你没收",ok:false}]},
- {who:"爸",q:"明天月考，你复习到哪了？",opts:[
-   {t:"都过了一遍，错题也看了",ok:true},{t:"月考？哪天来着",ok:false},{t:"复习不重要，临场发挥",ok:false}]},
- {who:"妈",q:"你这黑眼圈怎么回事？天天熬夜吧。",opts:[
-   {t:"最近作业多，写完就睡",ok:true},{t:"熬夜聊天熬的",ok:false},{t:"天生的，你遗传的",ok:false}]},
- {who:"爸",q:"充电器怎么插着？半夜充什么电？",opts:[
-   {t:"明天要用，提前充满",ok:true},{t:"边充边玩呢",ok:false},{t:"插着好看，装饰",ok:false}]},
- {who:"妈",q:"你同学大半夜给你发消息干什么？",opts:[
-   {t:"问明天带什么书",ok:true},{t:"约我打游戏",ok:false},{t:"她想我了",ok:false}]},
- {who:"爸",q:"我数三下，你最好老实交代。",opts:[
-   {t:"我交代，我刚想睡，真的",ok:true},{t:"你数吧，我不怕",ok:false},{t:"交代什么，我什么都没干（心虚）",ok:false}]},
- {who:"妈",q:"你耳朵里塞的什么？耳机摘下来。",opts:[
-   {t:"听英语听力呢，助眠",ok:true},{t:"跟人语音呢",ok:false},{t:"没塞，耳朵痒",ok:false}]},
- {who:"爸",q:"你屋里灯关了，怎么还有光？",opts:[
-   {t:"窗外路灯照进来的",ok:true},{t:"手机屏幕的光",ok:false},{t:"我眼睛在发光",ok:false}]},
- {who:"妈",q:"作业写完了吗？拿来我检查。",opts:[
-   {t:"写完了，在书包里，明天给你看",ok:true},{t:"没写，明天抄同学的",ok:false},{t:"作业是什么，能吃吗",ok:false}]},
- {who:"爸",q:"你这姿势趴着干什么？背对着门。",opts:[
-   {t:"趴着睡舒服，习惯了",ok:true},{t:"背对门好玩手机",ok:false},{t:"我在练瑜伽",ok:false}]},
- {who:"妈",q:"我半夜起来喝水，你屋里还亮着，几次了？",opts:[
-   {t:"我起夜喝水，刚躺下",ok:true},{t:"我夜夜都亮着",ok:false},{t:"你看错了，是月亮",ok:false}]}
+ {id:"b01",who:"妈",q:"这么晚了，你跟谁聊天呢？",opts:[
+   {t:"同学问明天带哪本书",ok:true,k:"问带书"},{t:"同学问作业，聊了半小时",ok:false,k:"问作业久"},{t:"没聊，我就看了眼时间",ok:false,k:"看时间"}]},
+ {id:"b02",who:"爸",q:"屏幕这么烫，玩多久了？",opts:[
+   {t:"刚拿起来查个单词",ok:true,k:"查单词"},{t:"查单词查了二十分钟",ok:false,k:"查单词久"},{t:"一直放被窝里捂的",ok:false,k:"被窝捂"}]},
+ {id:"b03",who:"妈",q:"电量掉这么多，一直亮着吧？",opts:[
+   {t:"电池老化，白天也掉",ok:true,k:"电池老化"},{t:"刚才满格，突然掉的",ok:false,k:"突然掉电"},{t:"充着电呢，掉不了多少",ok:false,k:"边充边用"}]},
+ {id:"b04",who:"爸",q:"知道现在几点了吗？",opts:[
+   {t:"知道，这就睡，明天早起",ok:true,k:"这就睡"},{t:"才十一点多，还早",ok:false,k:"还早"},{t:"刚过十二点，不算晚",ok:false,k:"不算晚"}]},
+ {id:"b05",who:"妈",q:"手机交出来，我看看聊什么。",opts:[
+   {t:"都是作业群，你看吧",ok:true,k:"作业群"},{t:"作业群，我先删一下记录",ok:false,k:"删记录"},{t:"没什么好看的，明天吧",ok:false,k:"拖延"}]},
+ {id:"b06",who:"爸",q:"眼睛怎么这么红？",opts:[
+   {t:"刚揉的，有点困了",ok:true,k:"揉眼睛"},{t:"看单词看的，眼睛酸",ok:false,k:"看单词酸"},{t:"哭了，想家了",ok:false,k:"想家"}]},
+ {id:"b07",who:"妈",q:"被窝里刚才怎么有光？",opts:[
+   {t:"闹钟亮了，定的早起",ok:true,k:"闹钟"},{t:"闹钟亮了好几次了",ok:false,k:"闹钟多次"},{t:"手表反光，照被子上了",ok:false,k:"手表反光"}]},
+ {id:"b08",who:"爸",q:"成绩退步手机就没收，听见没？",opts:[
+   {t:"听见了，保证不退步",ok:true,k:"保证"},{t:"保证进步，考进前十",ok:false,k:"保证前十"},{t:"没收也行，我用平板学",ok:false,k:"平板"}]},
+ {id:"b09",who:"妈",q:"被窝里怎么这么热？",opts:[
+   {t:"怕冷，被子盖厚了",ok:true,k:"怕冷"},{t:"刚做完俯卧撑，热的",ok:false,k:"俯卧撑"},{t:"手机放被窝里捂热的",ok:false,k:"手机捂热"}]},
+ {id:"b10",who:"爸",q:"屋里刚才谁在说话？",opts:[
+   {t:"我背课文，出声记得牢",ok:true,k:"背课文"},{t:"跟同学语音对作业",ok:false,k:"语音对作业"},{t:"电视声，隔壁传来的",ok:false,k:"隔壁电视"}]},
+ {id:"b11",who:"妈",q:"枕头底下藏的什么？",opts:[
+   {t:"眼罩，戴着睡得香",ok:true,k:"眼罩"},{t:"眼罩和手机，都在底下",ok:false,k:"眼罩手机"},{t:"零食，怕你半夜没收",ok:false,k:"零食"}]},
+ {id:"b12",who:"爸",q:"明天月考，复习到哪了？",opts:[
+   {t:"错题过了一遍了",ok:true,k:"错题"},{t:"全科都过三遍了",ok:false,k:"过三遍"},{t:"月考改到下周了",ok:false,k:"改期"}]},
+ {id:"b13",who:"妈",q:"黑眼圈怎么回事？",opts:[
+   {t:"作业多，写完就睡",ok:true,k:"作业多"},{t:"最近天天写到一点",ok:false,k:"写到一点"},{t:"天生的，随你",ok:false,k:"遗传"}]},
+ {id:"b14",who:"爸",q:"充电器插着，半夜充什么电？",opts:[
+   {t:"明天要用，提前充满",ok:true,k:"提前充电"},{t:"刚玩没电了，补一下",ok:false,k:"玩没电"},{t:"一直插着，从没拔过",ok:false,k:"一直插着"}]},
+ {id:"b15",who:"妈",q:"同学大半夜发消息干什么？",opts:[
+   {t:"问明天带什么书",ok:true,k:"问带书"},{t:"问作业，聊到现在",ok:false,k:"问作业久"},{t:"她睡不着，找我聊聊",ok:false,k:"陪聊"}]},
+ {id:"b16",who:"爸",q:"我数三下，老实交代。",opts:[
+   {t:"我刚想睡，真的",ok:true,k:"刚想睡"},{t:"我交代，玩了十分钟",ok:false,k:"玩十分钟"},{t:"数吧，没什么好交代的",ok:false,k:"硬扛"}]},
+ {id:"b17",tier:2,need:["查单词"],who:"妈",q:"你说查单词，查的哪个词？",opts:[
+   {t:"查的“坚持”，刚背完",ok:true,k:"查坚持"},{t:"查了好几个，都忘了",ok:false,k:"查了忘了"},{t:"查的那个……就那个",ok:false,k:"支吾"}]},
+ {id:"b18",tier:2,need:["闹钟"],who:"爸",q:"闹钟定的几点？拿来看看。",opts:[
+   {t:"六点半，刚定好",ok:true,k:"闹钟六点半"},{t:"七点多吧，没看清",ok:false,k:"闹钟没看清"},{t:"在手机里，锁屏了",ok:false,k:"锁屏"}]},
+ {id:"b19",tier:2,need:["作业群","问带书"],who:"妈",q:"作业群聊什么？念一句听听。",opts:[
+   {t:"问明天带练习册",ok:true,k:"念作业群"},{t:"聊的都是废话，没营养",ok:false,k:"废话"},{t:"群消息我都删了",ok:false,k:"删记录"}]},
+ {id:"b20",tier:2,need:["电池老化"],who:"爸",q:"电池老化？白天怎么没见掉？",opts:[
+   {t:"白天掉得也快，你没注意",ok:true,k:"白天也掉"},{t:"就晚上掉，白天正常",ok:false,k:"晚上掉"},{t:"老化了，得换新手机",ok:false,k:"换手机"}]},
+ {id:"b21",tier:2,who:"妈",q:"你说睡了，呼吸怎么这么急？",opts:[
+   {t:"刚翻身，被你吓一跳",ok:true,k:"吓一跳"},{t:"刚藏手机，紧张的",ok:false,k:"藏手机"},{t:"做梦跑步了，累的",ok:false,k:"梦跑步"}]},
+ {id:"b22",tier:2,who:"爸",q:"手机放桌上，今晚别碰了。",opts:[
+   {t:"好，放桌上，我睡了",ok:true,k:"放桌上"},{t:"放枕头边吧，听闹钟",ok:false,k:"闹钟"},{t:"放桌上，明早再玩",ok:false,k:"明早玩"}]},
+ {id:"b23",tier:2,who:"妈",q:"明早六点叫你，起得来吗？",opts:[
+   {t:"起得来，你叫我就行",ok:true,k:"你叫我"},{t:"闹钟定好了，手机放枕边",ok:false,k:"闹钟"},{t:"六点太早，七点吧",ok:false,k:"讨价还价"}]},
+ {id:"b24",tier:2,who:"爸",q:"刚才门缝底下光闪了几下。",opts:[
+   {t:"路灯车灯晃的",ok:true,k:"路灯"},{t:"手机消息亮屏了",ok:false,k:"消息亮屏"},{t:"闹钟亮了好几回",ok:false,k:"闹钟"}]}
 ];
 var TEACHER_QS=[
- {who:"老师",q:"桌子底下藏的什么？拿出来我看看。",opts:[
-   {t:"练习册，我在找刚才那道题",ok:true},{t:"手机，但我没玩",ok:false},{t:"没什么，您看错了",ok:false}]},
- {who:"老师",q:"我讲到哪了？你复述一遍。",opts:[
-   {t:"讲到例题 3，先求解析式",ok:true},{t:"讲到……我刚才走神了",ok:false},{t:"您讲得太快，我没跟上",ok:false}]},
- {who:"老师",q:"你头低这么久，在看什么？",opts:[
-   {t:"看练习册，核对刚才的步骤",ok:true},{t:"看手机消息",ok:false},{t:"脖子疼，低头缓缓",ok:false}]},
- {who:"老师",q:"屏幕怎么这么烫？玩了多久了？",opts:[
-   {t:"刚拿出来看时间，马上放回去",ok:true},{t:"玩了一节课了",ok:false},{t:"手机自己发热的",ok:false}]},
- {who:"老师",q:"电量掉这么多，是不是一直亮着？",opts:[
-   {t:"电池老化了，早上就这样",ok:true},{t:"我充着电玩的",ok:false},{t:"不知道，可能是同桌玩的",ok:false}]},
- {who:"老师",q:"刚才桌洞里怎么有光？",opts:[
-   {t:"闹钟亮了一下，我马上关",ok:true},{t:"那是窗户反光",ok:false},{t:"我在桌洞里看书",ok:false}]},
- {who:"老师",q:"把手机交出来，我看看你聊了什么。",opts:[
-   {t:"都是作业群，您看吧（递过去一半）",ok:true},{t:"不行，这是我的隐私！",ok:false},{t:"我删了，什么都没有",ok:false}]},
- {who:"老师",q:"同桌都抬头听课，就你低着头。",opts:[
-   {t:"我记笔记呢，马上抬头",ok:true},{t:"我听得懂，不用抬头",ok:false},{t:"低头听得更清楚",ok:false}]},
- {who:"老师",q:"下课来我办公室，把刚才的题讲一遍。",opts:[
-   {t:"好的老师，我下课就去",ok:true},{t:"我不会讲",ok:false},{t:"下课我有事",ok:false}]},
- {who:"老师",q:"我数三下，你最好老实交代。",opts:[
-   {t:"我交代，我刚想放回去，真的",ok:true},{t:"您数吧，我不怕",ok:false},{t:"交代什么，我什么都没干（心虚）",ok:false}]}
+ {id:"t01",who:"老师",q:"桌子底下藏的什么？",opts:[
+   {t:"练习册，找刚才那道题",ok:true,k:"练习册"},{t:"手机，但我没玩",ok:false,k:"手机没玩"},{t:"没什么，您看错了",ok:false,k:"看错了"}]},
+ {id:"t02",who:"老师",q:"我讲到哪了？复述一遍。",opts:[
+   {t:"例题3，先求解析式",ok:true,k:"复述例题"},{t:"讲到函数，我都听懂了",ok:false,k:"都听懂了"},{t:"您讲太快，没跟上",ok:false,k:"讲太快"}]},
+ {id:"t03",who:"老师",q:"头低这么久，看什么呢？",opts:[
+   {t:"核对练习册的步骤",ok:true,k:"核对步骤"},{t:"看同桌笔记，抄一下",ok:false,k:"抄笔记"},{t:"脖子疼，低头缓缓",ok:false,k:"脖子疼"}]},
+ {id:"t04",who:"老师",q:"屏幕这么烫，玩多久了？",opts:[
+   {t:"刚看时间，马上放回",ok:true,k:"看时间"},{t:"看时间看了好几次",ok:false,k:"看时间多次"},{t:"手机放桌洞里捂的",ok:false,k:"桌洞捂"}]},
+ {id:"t05",who:"老师",q:"电量掉这么多，一直亮着？",opts:[
+   {t:"电池老化，早上就这样",ok:true,k:"电池老化"},{t:"刚才满格，突然掉的",ok:false,k:"突然掉电"},{t:"同桌借去玩了会儿",ok:false,k:"同桌玩"}]},
+ {id:"t06",who:"老师",q:"桌洞里刚才怎么有光？",opts:[
+   {t:"闹钟亮了，马上关",ok:true,k:"闹钟"},{t:"闹钟响了好几次",ok:false,k:"闹钟多次"},{t:"窗户反光，照进桌洞",ok:false,k:"反光"}]},
+ {id:"t07",who:"老师",q:"手机交出来，看看聊什么。",opts:[
+   {t:"都是作业群，您看吧",ok:true,k:"作业群"},{t:"作业群，我先退出一下",ok:false,k:"退出群"},{t:"没什么好看的，下课吧",ok:false,k:"拖延"}]},
+ {id:"t08",who:"老师",q:"同桌都抬头，就你低头。",opts:[
+   {t:"记笔记呢，马上抬头",ok:true,k:"记笔记"},{t:"低头听得更清楚",ok:false,k:"低头听清"},{t:"我都会了，不用抬头",ok:false,k:"都会了"}]},
+ {id:"t09",who:"老师",q:"下课来办公室讲这道题。",opts:[
+   {t:"好的，下课我就去",ok:true,k:"下课去"},{t:"我会讲，现在就讲",ok:false,k:"现在讲"},{t:"下课我有事，明天吧",ok:false,k:"拖延明天"}]},
+ {id:"t10",who:"老师",q:"我数三下，老实交代。",opts:[
+   {t:"刚想放回去，真的",ok:true,k:"刚放回"},{t:"交代，玩了五分钟",ok:false,k:"玩五分钟"},{t:"数吧，没什么好交代的",ok:false,k:"硬扛"}]},
+ {id:"t11",who:"老师",q:"你笔记记到哪一页了？",opts:[
+   {t:"记到例题3这页",ok:true,k:"笔记页"},{t:"记了好几页，都满了",ok:false,k:"记满了"},{t:"笔记在同桌那儿",ok:false,k:"笔记同桌"}]},
+ {id:"t12",who:"老师",q:"刚才谁的手机震了一下？",opts:[
+   {t:"我的闹钟，关掉了",ok:true,k:"闹钟"},{t:"同桌的，他没关静音",ok:false,k:"同桌震"},{t:"震了好几下，我没管",ok:false,k:"震几次"}]},
+ {id:"t13",who:"老师",q:"你手在桌下按什么呢？",opts:[
+   {t:"按练习册，翻页呢",ok:true,k:"练习册"},{t:"按手机，但没解锁",ok:false,k:"没解锁"},{t:"手痒，挠挠桌子",ok:false,k:"挠桌子"}]},
+ {id:"t14",who:"老师",q:"这道题你选哪个选项？",opts:[
+   {t:"先求解析式，再代入",ok:true,k:"先求解析式"},{t:"选C，一般都选C",ok:false,k:"蒙C"},{t:"选B，我算出来了",ok:false,k:"算出B"}]},
+ {id:"t15",who:"老师",q:"眼睛一直瞟桌洞干什么？",opts:[
+   {t:"找橡皮，掉进去了",ok:true,k:"找橡皮"},{t:"瞟同桌答案，对一下",ok:false,k:"瞟答案"},{t:"眼睛累，往下看缓缓",ok:false,k:"眼睛累"}]},
+ {id:"t16",who:"老师",q:"手机为什么没交到讲台？",opts:[
+   {t:"早上忘交了，现在交",ok:true,k:"忘交"},{t:"交了，又拿回来了",ok:false,k:"拿回来"},{t:"我没带手机，这是计算器",ok:false,k:"计算器"}]},
+ {id:"t17",tier:2,need:["练习册","核对步骤"],who:"老师",q:"练习册翻到哪页？指给我看。",opts:[
+   {t:"就这页，例题3下面",ok:true,k:"指页"},{t:"翻了好多页，找不到了",ok:false,k:"找不到"},{t:"练习册在书包里",ok:false,k:"书包里"}]},
+ {id:"t18",tier:2,need:["闹钟"],who:"老师",q:"闹钟定的几点？上课定闹钟？",opts:[
+   {t:"课间提醒交作业",ok:true,k:"课间提醒"},{t:"定的下课，怕睡过",ok:false,k:"下课闹钟"},{t:"闹钟自己响的，我没定",ok:false,k:"自己响"}]},
+ {id:"t19",tier:2,need:["作业群"],who:"老师",q:"作业群聊什么？念一句。",opts:[
+   {t:"问明天交哪本练习册",ok:true,k:"念作业群"},{t:"都是废话，没营养",ok:false,k:"废话"},{t:"群消息我都退了",ok:false,k:"退群"}]},
+ {id:"t20",tier:2,need:["电池老化"],who:"老师",q:"电池老化？早上还满格吧？",opts:[
+   {t:"早上就掉得快，没注意",ok:true,k:"早上掉快"},{t:"就这节课掉，白天正常",ok:false,k:"这节掉"},{t:"老化了，得换新手机",ok:false,k:"换手机"}]},
+ {id:"t21",tier:2,who:"老师",q:"你说听课，黑板上写的什么？",opts:[
+   {t:"例题3，先求解析式",ok:true,k:"黑板例题"},{t:"写满了，我都记下了",ok:false,k:"都记下"},{t:"字太小，看不清",ok:false,k:"看不清"}]},
+ {id:"t22",tier:2,who:"老师",q:"手机放讲台，下课来拿。",opts:[
+   {t:"好，我现在放过去",ok:true,k:"放讲台"},{t:"放桌洞吧，我不碰了",ok:false,k:"放桌洞"},{t:"下课拿，明天还玩",ok:false,k:"明天还玩"}]},
+ {id:"t23",tier:2,who:"老师",q:"同桌说你刚才笑了，笑什么？",opts:[
+   {t:"想到例题的解法了",ok:true,k:"解法"},{t:"同桌讲笑话了",ok:false,k:"同桌笑话"},{t:"没笑，您看错了",ok:false,k:"看错了"}]},
+ {id:"t24",tier:2,who:"老师",q:"你桌洞里怎么有充电线？",opts:[
+   {t:"给手表充电的线",ok:true,k:"手表线"},{t:"手机没电了，刚充上",ok:false,k:"刚充上"},{t:"一直插着，给同桌充",ok:false,k:"同桌充"}]}
 ];
+function argueOkKey(q){for(var i=0;i<q.opts.length;i++)if(q.opts[i].ok)return q.opts[i].k||"";return ""}
+/* 抽题：同一晚/同一节课不重复；第二次被抓先出盯着旧借口的追问题，
+   再出通用追问题，最后才补常规题。正确借口与已用过的撞车时尽量避开，
+   让玩家有得选，复用旧借口纯粹是自己往坑里跳。 */
+function pickArgueQs(count){
+  var bank=isClass()?TEACHER_QS:PARENT_QS;
+  var usedIds=G.usedArgueQs||[],usedK=G.usedExcuses||[],round=G.argueCount||0;
+  function needHit(q){return !!(q.need&&q.need.some(function(k){return usedK.indexOf(k)>=0}))}
+  var pool=bank.filter(function(q){
+    if(usedIds.indexOf(q.id)>=0)return false;
+    if(q.need&&!needHit(q))return false; /* 没说过那个借口，不问那句追问 */
+    return true;
+  }).map(function(q){
+    var p=round>=1?(needHit(q)?0:(q.tier===2?1:2)):(q.tier===2?1:0);
+    return {q:q,p:p,r:Math.random()};
+  }).sort(function(a,b){return a.p-b.p||a.r-b.r}).map(function(x){return x.q});
+  var picked=[],pickedOk=[];
+  function tryPick(relaxUsed,relaxDup){
+    for(var i=0;i<pool.length&&picked.length<count;i++){
+      var q=pool[i];if(picked.indexOf(q)>=0)continue;
+      var okk=argueOkKey(q);
+      if(!relaxUsed&&usedK.indexOf(okk)>=0)continue;
+      if(!relaxDup&&pickedOk.indexOf(okk)>=0)continue;
+      picked.push(q);pickedOk.push(okk);
+    }
+  }
+  tryPick(false,false);
+  if(picked.length<count)tryPick(true,false);
+  if(picked.length<count)tryPick(true,true);
+  return picked;
+}
 var parentState=null;
 function startParentDialogue(){
   G.reviveLeft=Math.max(0,G.reviveLeft-1);
-  var qs=(isClass()?TEACHER_QS:PARENT_QS).slice().sort(function(){return Math.random()-0.5}).slice(0,parentCount());
+  if(!Array.isArray(G.usedArgueQs))G.usedArgueQs=[];
+  if(!Array.isArray(G.usedExcuses))G.usedExcuses=[];
+  var argueRound=G.argueCount||0;
+  var qs=pickArgueQs(parentCount());
+  G.argueCount=argueRound+1;
   var trap=G.caughtTrap;G.caughtTrap=null;
   var morning=G.morningArgue;G.morningArgue=null;
   if(morning!=null){
+    var morningSeen=G.usedArgueQs.indexOf("morning-batt")>=0;
     qs.unshift(isClass()
-      ?{who:"老师",q:"你手机电量怎么只剩 "+Math.round(morning)+"%？昨晚干什么了？",
-        opts:[{t:"昨晚查资料查到没电，忘了充",ok:true},
-              {t:"玩了一晚上手机",ok:false},
-              {t:"电量自己掉的，不关我事",ok:false}]}
-      :{who:"妈",q:"昨晚睡得挺早啊，手机电量怎么只剩 "+Math.round(morning)+"%？",
-        opts:[{t:"昨晚背单词背到没电，忘了充电",ok:true},
-              {t:"玩手机玩的，你别管",ok:false},
-              {t:"电池坏了，它自己掉电",ok:false}]});
+      ?{id:morningSeen?"morning-batt-2":"morning-batt",who:"老师",
+        q:morningSeen?("电量又只剩 "+Math.round(morning)+"%？这回怎么解释？"):("你手机电量怎么只剩 "+Math.round(morning)+"%？昨晚干什么了？"),
+        opts:[{t:"昨晚查资料查到没电，忘了充",ok:true,k:"查资料没电"},
+              {t:"玩了一晚上手机",ok:false,k:"玩一晚上"},
+              {t:"电量自己掉的，不关我事",ok:false,k:"自己掉电"}]}
+      :{id:morningSeen?"morning-batt-2":"morning-batt",who:"妈",
+        q:morningSeen?("电量又只剩 "+Math.round(morning)+"%？这回怎么解释？"):("昨晚睡得挺早啊，手机电量怎么只剩 "+Math.round(morning)+"%？"),
+        opts:[{t:"昨晚背单词背到没电，忘了充电",ok:true,k:"背单词没电"},
+              {t:"玩手机玩的，你别管",ok:false,k:"玩手机别管"},
+              {t:"电池坏了，它自己掉电",ok:false,k:"电池坏了"}]});
   }
   if(trap){
+    var trapSeen=G.usedArgueQs.indexOf("trap-moment")>=0;
     if(isClass()){
-      qs.unshift({who:"老师",
-        q:"上课你还"+trap.action+"朋友圈？手机拿出来。",
-        opts:[{t:"手滑点到的，我马上关屏听课",ok:true},
-              {t:"我就是玩了，怎么了",ok:false},
-              {t:"那是同桌点的，不关我事",ok:false}]});
+      qs.unshift({id:trapSeen?"trap-moment-2":"trap-moment",who:"老师",
+        q:trapSeen?("又"+trap.action+"上了？你刚才怎么说的？"):("上课你还"+trap.action+"朋友圈？手机拿出来。"),
+        opts:trapSeen?[{t:"刚想关屏，手碰到了",ok:true,k:"关屏碰到"},
+              {t:"手滑点到的，我马上关屏听课",ok:false,k:"手滑"},
+              {t:"同桌碰我胳膊了",ok:false,k:"同桌碰胳膊"}]
+            :[{t:"手滑点到的，我马上关屏听课",ok:true,k:"手滑"},
+              {t:"我就是玩了，怎么了",ok:false,k:"就是玩了"},
+              {t:"那是同桌点的，不关我事",ok:false,k:"同桌点的"}]});
     }else{
-      qs.unshift({who:trap.who==="爸爸"?"爸":"妈",
-        q:"大半夜你还"+trap.action+"朋友圈？你不是说早就睡了吗？",
-        opts:[{t:"我睡迷糊了，手滑点到的，这就睡",ok:true},
-              {t:"我就是没睡，怎么了",ok:false},
-              {t:"那是我梦游点的，不关我事",ok:false}]});
+      qs.unshift({id:trapSeen?"trap-moment-2":"trap-moment",who:trap.who==="爸爸"?"爸":"妈",
+        q:trapSeen?("又"+trap.action+"上了？你刚才怎么说的？"):("大半夜你还"+trap.action+"朋友圈？你不是说早就睡了吗？"),
+        opts:trapSeen?[{t:"刚想关屏，手碰到了",ok:true,k:"关屏碰到"},
+              {t:"我睡迷糊了，手滑点到的",ok:false,k:"手滑"},
+              {t:"梦里点的，我不知道",ok:false,k:"梦游点"}]
+            :[{t:"我睡迷糊了，手滑点到的，这就睡",ok:true,k:"手滑"},
+              {t:"我就是没睡，怎么了",ok:false,k:"就是没睡"},
+              {t:"那是我梦游点的，不关我事",ok:false,k:"梦游点"}]});
     }
   }
-  parentState={qs:qs,idx:0,score:40,timer:null,deadline:0};
+  parentState={qs:qs,idx:0,score:40,timer:null,deadline:0,round:argueRound};
   if($("argueLoseLab"))$("argueLoseLab").textContent=isClass()?"没圆过去 · 清空本节":"吵输 · 清空本夜";
   if($("argueWinLab"))$("argueWinLab").textContent=isClass()?"圆过去 · 保住手机":"吵赢 · 保住手机";
   G.phase="parent";
@@ -4943,7 +5075,8 @@ function startParentDialogue(){
   $("parentDesc").textContent=(trap?(isClass()
       ?("你上课"+trap.action+"了朋友圈动态，老师立刻走到你桌边抓手机。")
       :("你"+trap.action+"了"+trap.who+"看得见的朋友圈动态，"+trap.who+"立刻冲进来抓手机。")):"")+
-    "复活机会还剩 "+G.reviveLeft+" 次。共 "+qs.length+" 句，每句反应时间约 "+(parentTimeMs()/1000).toFixed(1)+" 秒（"+diffName()+"难度"+(meta.difficulty==="easy"?"给得最久":"，难度越高给得越短")+"）。选对回复气势 +18，选错 -14，超时算选错。气势到 100 或答完不低于 70 就"+(isClass()?"圆过去，保住本节收集；圆不过清空本节。":"吵赢，保住今晚收集；吵输清空本夜。");
+    (argueRound>=1?(isClass()?"又被老师抓住了，这次问得更细。":"又被抓住了，这次问得更细。"):"")+
+    "复活机会还剩 "+G.reviveLeft+" 次。共 "+qs.length+" 句，每句 "+(parentTimeMs()/1000)+" 秒。选对回复气势 +18，选错 -14，超时算心虚。同一借口别用第二遍，会被当场拆穿。气势到 100 或答完不低于 70 就"+(isClass()?"圆过去，保住本节收集；圆不过清空本节。":"吵赢，保住今晚收集；吵输清空本夜。");
   show("parentOverlay");
   renderParentQ();
 }
@@ -4954,12 +5087,13 @@ function renderParentQ(){
   if(st.score<=0)return parentLose();
   if(st.idx>=st.qs.length)return st.score>=70?parentWin():parentLose();
   var item=st.qs[st.idx];
+  if(item.id&&G.usedArgueQs.indexOf(item.id)<0)G.usedArgueQs.push(item.id);
   $("parentFace").textContent=item.who;
-  $("parentWho").textContent=item.who+"质问你 · 第 "+(st.idx+1)+"/"+st.qs.length+" 句";
+  $("parentWho").textContent=item.who+(st.round>=1?"追问你":"质问你")+" · 第 "+(st.idx+1)+"/"+st.qs.length+" 句";
   $("parentQ").textContent="「"+item.q+"」";
   $("argueFill").style.width=Math.max(0,Math.min(100,st.score))+"%";
   $("argueVal").textContent="气势 "+st.score;
-  $("parentFoot").textContent="手速加判断：选对的借口，别选错的。";
+  $("parentFoot").textContent="选一句最站得住的。同一借口别说第二遍。";
   var box=$("parentOpts");box.innerHTML="";
   var opts=item.opts.slice().sort(function(){return Math.random()-0.5});
   opts.forEach(function(o){
@@ -4980,13 +5114,19 @@ function renderParentQ(){
 function answerParent(o,btn){
   var st=parentState;if(!st||st.locked)return;
   st.locked=true;clearInterval(st.timer);
-  if(btn)btn.classList.add(o.ok?"right":"wrong");
-  st.score+=o.ok?18:-14;
+  var item=st.qs[st.idx]||{};
+  if(!Array.isArray(G.usedExcuses))G.usedExcuses=[];
+  var repeat=!!(o.k&&G.usedExcuses.indexOf(o.k)>=0);
+  if(o.k&&!repeat)G.usedExcuses.push(o.k);
+  var ok=!!o.ok&&!repeat;
+  if(btn)btn.classList.add(ok?"right":"wrong");
+  st.score+=ok?18:-14;
   $("argueFill").style.width=Math.max(0,Math.min(100,st.score))+"%";
   $("argueVal").textContent="气势 "+st.score;
   $("parentFoot").textContent=o.timeout?(isClass()?"你支支吾吾半天，老师更怀疑了。气势 -14":"你支支吾吾半天，他们更怀疑了。气势 -14"):
-    o.ok?(isClass()?"这句对了，老师气消了一点。气势 +18":"这句对了，他们气消了一点。气势 +18"):(isClass()?"这句说错了，老师火更大了。气势 -14":"这句说错了，他们火更大了。气势 -14");
-  if(o.ok){tone(880,0.09,"sine",0.06,1175)}else{tone(220,0.16,"sawtooth",0.05,160);vibrate(90)}
+    repeat?((item.who||(isClass()?"老师":"妈"))+"：「这借口你刚才用过了。」气势 -14"):
+    ok?(isClass()?"这句对了，老师气消了一点。气势 +18":"这句对了，他们气消了一点。气势 +18"):(isClass()?"这句说错了，老师火更大了。气势 -14":"这句说错了，他们火更大了。气势 -14");
+  if(ok){tone(880,0.09,"sine",0.06,1175)}else{tone(220,0.16,"sawtooth",0.05,160);vibrate(90)}
   st.idx++;
   setTimeout(function(){st.locked=false;renderParentQ()},850);
 }
@@ -5707,13 +5847,13 @@ function triggerMomentTrap(post,st,action){
   st.trapDone=true;saveMeta();G.momentTrapPending=true;
   unlockAch("momentTrap");
   var r=scene.getBoundingClientRect();
-  floatScore((isClass()?"老师":who)+"看见你"+action+"了！",r.width*0.22,r.height*0.3,"#ff5d6c");
-  SFX.door();vibrate([140,60,140]);
-  setTimeout(function(){
-    G.momentTrapPending=false;
-    caught(isClass()?("你上课"+action+"了朋友圈动态，老师看见，立刻走到你桌边抓手机。"):("你大半夜"+action+"了"+who+"看得见的朋友圈动态，"+who+"在隔壁看见，立刻冲进来抓手机。"),
-      {who:who,action:action});
-  },750);
+  floatScore((isClass()?"老师":who)+"看见你"+action+"了！她要来了",r.width*0.22,r.height*0.3,"#ff5d6c");
+  /* 被看见也不无预警直接抓：暴露拉满把她招来，至少 3 秒脚步预警，
+     预警内关屏装睡能躲；还亮着贪到她进门，才按这条理由抓。 */
+  G.trapWarn={who:who,action:action,
+    reason:isClass()?("你上课"+action+"了朋友圈动态，老师看见，走到你桌边时屏幕还亮着。"):("你大半夜"+action+"了"+who+"看得见的朋友圈动态，"+who+"冲进来时屏幕还亮着。")};
+  G.exposure=100;
+  if(playable())summonPatrol(null);else vibrate([140,60,140]);
   return true;
 }
 /* 朋友圈动态：拼接图和单张生活照都发这里，点赞/评论收集 */
@@ -5983,6 +6123,12 @@ function sendChatPhoto(id,ph,kind,cap){
   if(sentTonight(id,null,ph.id))return false;
   if(seen.photos[ph.id]&&meta.photos&&meta.photos[ph.id])return false;
   seen.photos[ph.id]=1;saveMeta();
+  /* 照片诱惑：偶尔卡在加载中，99% 时脚步声起——关屏照片就没了，贪看可能被抓 */
+  if((kind||"img")==="img"&&playable()&&G.phase==="calm"&&G.holding&&!G.photoTempt&&(G.photoTemptCount||0)<2&&Math.random()<0.4){
+    G.photoTemptCount=(G.photoTemptCount||0)+1;
+    var _lm=addMsg(id,cap||photoCap(ph),false,"loading",ph.id);
+    if(_lm){G.photoTempt={id:id,msg:_lm,stage:"loading",closedDuring:false};return true}
+  }
   return addMsg(id,cap||photoCap(ph),false,kind||"img",ph.id);
 }
 function freshSinglePhoto(id,filterFn){
@@ -7323,7 +7469,11 @@ function renderThread(){
     }
     var row=document.createElement("div");
     row.className="msgRow"+(m.me?" me":"");
-    if(m.flash){
+    if(m.loading){
+      row.innerHTML=avatarHTML(c,true)+
+        '<div class="loadBubble"><b>照片加载中 <span class="loadPct">'+Math.floor(m.loadPct||0)+'%</span></b>'+
+        '<small>'+escapeHtml(m.text)+'</small><span class="loadBar"><i style="width:'+(m.loadPct||0)+'%"></i></span></div>';
+    }else if(m.flash){
       var gone=m.flashGone||m.flashSeen;
       row.innerHTML=avatarHTML(c,true)+
         '<button class="flashBubble phoneInteractive'+(gone?" flashGone":"")+'" aria-label="限时闪照">'+
@@ -7413,14 +7563,15 @@ function addMsg(id,text,me,kind,photoId){
   if(!me&&kind!=="sys"&&text&&text!=="……"&&sentTonight(id,text,photoId))return false;
   var c=contactById(id),st=stateFor(id);
   var msg={text:text,me:!!me,kind:kind||(me?"me":"her"),img:kind==="img",photoId:photoId||null,
-    flash:kind==="flash",flashLeft:kind==="flash"?6:0,flashSeen:false,flashGone:false};
+    flash:kind==="flash",flashLeft:kind==="flash"?6:0,flashSeen:false,flashGone:false,
+    loading:kind==="loading",loadPct:0,loadFailed:false};
   st.msgs.push(msg);
   if(kind==="flash")G.flashMsg={contact:id,msg:msg};
   while(st.msgs.length>60)st.msgs.shift();
-  if(kind!=="sys"){st.preview=(kind==="img"||kind==="flash")?"[图片] "+text:(me?"我："+text:text);st.time=nowTimeStr()}
+  if(kind!=="sys"){st.preview=(kind==="img"||kind==="flash"||kind==="loading")?"[图片] "+text:(me?"我："+text:text);st.time=nowTimeStr()}
   if(!me&&kind!=="sys"&&(G.openContact!==id||G.phoneTab!=="chat"||!G.holding))st.unread++;
   if(G.phoneTab==="chat"&&(G.openContact===id||!G.openContact))schedulePhoneRender();
-  return true;
+  return msg;
 }
 function addBubble(text,me){addMsg(G.openContact||G.focusId||"xiaomei",text,me)}
 function addSysLine(text){addMsg(G.focusId||"xiaomei",text,false,"sys")}
@@ -7460,11 +7611,17 @@ function replyChat(opt,id){
   G.chatStreak++;
   var bonus=Math.round((25+10*G.chatStreak)*nightMult()*stats().postureMul*
     (G.focusId===id?1.5:1)*(c.type==="wild"?1.3:1));
-  if(opt.fx!=="cold")G.score+=bonus;
+  if(opt.fx!=="cold")G.score+=bonus*(G.doubleT>0?2:1);
   G.exposure=Math.min(100,G.exposure+5+Math.min(7,G.chatStreak));
   var r=scene.getBoundingClientRect();
-  floatScore("+"+bonus,r.width*0.55,r.height*0.3,"#7dd3fc");
+  floatScore("+"+(bonus*(G.doubleT>0?2:1)),r.width*0.55,r.height*0.3,"#7dd3fc");
   tone(880,0.07,"sine",0.06,1175);
+  /* 连对 3 次：10 秒双倍分，马上到手——但她也更容易提前来查，听脚步 */
+  if(G.chatStreak===3&&opt.fx!=="cold"&&G.doubleT<=0){
+    G.doubleT=10;G.doubleGrace=1.5;
+    floatScore("连聊火热 · 双倍分 10 秒",r.width*0.42,r.height*0.24,"#ffd166");
+    tone(1046,0.12,"triangle",0.14);tone(1568,0.18,"triangle",0.12,null,0.09);
+  }
   var backMode=G.posture==="back";
   /* 选择影响剧情：选对她更暧昧、可能发照片；选错她生气冷场 */
   meta.affection=meta.affection||{};
@@ -7644,7 +7801,7 @@ function pickFocus(){
    女生/兄弟来电：接通好感涨、发单张照片概率随好感升高；
    拒绝会被质问，选对借口圆过去好感涨、圆不过好感降；
    通话声音大，更容易招来父母巡查（巡查提前、暴露涨更快），
-   听见脚步挂断+关屏，反应快触发逃脱判定（标准约 70%）。 */
+   听见脚步挂断+关屏，预警内装睡必躲过。 */
 function aff(id){return (meta.affection&&meta.affection[id])|0}
 function addAff(id,delta){
   meta.affection=meta.affection||{};
@@ -7947,7 +8104,6 @@ function hangupCall(finished){
   }
   SFX.callEnd();
   endCall(finished?"finished":"hangup");
-  if(G.expoCrisisT>0)resolveExpoCrisis("hangup");
 }
 function rejectCall(){
   var call=G.call;if(!call||call.stage!=="ring")return;
@@ -7959,7 +8115,6 @@ function rejectCall(){
   SFX.callEnd();vibrate(60);
   addMsg(c.id,"【你拒绝了来电】",false,"sys");
   renderCallPanel();
-  if(G.expoCrisisT>0)resolveExpoCrisis("hangup");
 }
 function answerExcuse(ex){
   var call=G.call;if(!call||call.stage!=="question"||call.locked)return;
@@ -8271,7 +8426,7 @@ function closeHolding(forced,allowExtreme){
   var wasMult=greed();
   G.holding=false;G.graceT=0;G.offT=0;
   G.lastCloseAt=G.time;G.expoAtClose=G.exposure;
-  if(G.expoCrisisT>0&&!G.paused)resolveExpoCrisis("close");
+  if(G.photoTempt&&G.photoTempt.stage==="gamble")G.photoTempt.closedDuring=true;
   var extreme=false;
   if(allowExtreme&&!forced&&G.phase==="warning"){
     var remain=G.phaseDur-G.phaseT;
@@ -8305,24 +8460,6 @@ function closeHolding(forced,allowExtreme){
   }
   G.holdTime=0;G.tier=0;G.chatStreak=0;G.onTime=0; /* 中断连贪与连聊 */
 }
-/* 暴露拉满危机：及时关屏/挂断/藏手机/拔充电线，按逃脱概率判定（标准约 70%） */
-function resolveExpoCrisis(action){
-  if(G.expoCrisisT<=0)return;
-  var fast=G.expoCrisisTotal>0&&(G.expoCrisisTotal-G.expoCrisisT)<=0.45;
-  G.expoCrisisT=0;scene.classList.remove("crisis");
-  if(Math.random()<escapeChance(fast?0.08:0)){
-    G.exposure=68;G.escapeShieldT=2.5;G.crisisCd=3;
-    G.escapes=(G.escapes||0)+1;meta.escapes=(meta.escapes||0)+1;saveMeta();
-    unlockAch("escape70");
-    doFlash("white");SFX.extreme();vibrate([60,40,60]);
-    var r=scene.getBoundingClientRect();
-    floatScore("千钧一发，逃过一劫",r.width*0.24,r.height*0.32,"#2ee6a8");
-    G.score+=40*nightMult();
-  }else{
-    caught(action==="hangup"?"电话还没挂利索，暴露拉满，她直接掀被子。":
-      "暴露拉满，屏幕光把整个被窝都照亮了，她直接掀被子。");
-  }
-}
 function doRelease(forced){
   var wasHolding=G.holding;
   var wasArming=!wasHolding&&G.pressing&&G.armT>0.08;
@@ -8332,8 +8469,6 @@ function doRelease(forced){
       /* 通话中松手（去点接听/回复/挂断）：门再怎么动屏幕也不自动关，
          宽限一直续满，直到玩家自己挂断后再关屏。 */
       G.graceT=GRACE_TIME;
-    }else if(G.expoCrisisT>0){
-      closeHolding(forced,true); /* 暴露拉满时松手立刻关屏，不进多亮几秒，反应才来得及 */
     }else if(!forced&&G.phase==="calm"){
       /* 安全时松手：屏幕多亮几秒，单指去点屏幕回消息；
          期间分数/暴露照涨、查房照样抓，再点底部大按钮立刻关屏 */
@@ -8371,7 +8506,6 @@ function pressCharge(){
 function releaseCharge(completed){
   if(!G.charging)return;
   G.charging=false;plugHum(false);
-  if(!completed&&G.expoCrisisT>0)resolveExpoCrisis("close");
   $("chargeScreen").classList.remove("show");
   phoneWrap.classList.remove("chargingPhone");scene.classList.remove("chargingScene");
   if(completed){
@@ -8389,7 +8523,10 @@ function proximity(){ /* 0=远 1=进门，仅供内部音量/光效 */
   return 0;
 }
 function playStep(pat,vol){
-  SFX.step(vol,pat.drag);
+  /* 可听下限：任何难度、任何距离，巡查脚步都不许小到听不见 */
+  SFX.step(Math.max(vol,0.10),pat.drag);
+  G.lastStepPhaseT=G.phaseT;
+  if(G.phase==="warning")G.warnSteps=(G.warnSteps||0)+1;
   G.doorShakeT=0.12;
   $("doorWrap").classList.add("stepShake");
 }
@@ -8505,7 +8642,8 @@ function update(dt){
     var duckF=meta.difficulty==="easy"?1:meta.difficulty==="nightmare"?0.7:
       meta.difficulty==="wildcat"?0.55:0.9;
     var baseVol=musicBaseVol();
-    musicGain.gain.value=baseVol*(G.phase==="warning"?(1-0.78*prox*duckF):1);
+    /* 巡查一开始就压低音乐、越近压得越狠，让脚步声盖过背景乐 */
+    musicGain.gain.value=baseVol*Math.max(0.08,G.phase==="warning"?(1-(0.3+0.62*prox)*duckF):1);
   }
 
   if(playable()||G.phase==="check"){
@@ -8526,16 +8664,24 @@ function update(dt){
       if(G.phaseT>=G.phaseDur)beginWarning();
     }else if(G.phase==="warning"){
       var remain=G.phaseDur-G.phaseT;
-      /* 脚步：压得很弱，靠听。慢=拖沓两步，中=正常一步，快=急促三连 */
+      /* 脚步：远小近大、到门口最响。慢=拖沓两步，中=正常一步，快=急促三连，
+         但每一档都必须听得见——难度靠预警时长和节奏，不靠把声音藏没。 */
+      var stepVol=(diff().stepFloor+0.30*Math.pow(prox,1.6))*(1+cuePerkMul()*lv("hearing"))*(G.windowPatrol?0.88:1)*cueMul();
       G.stepT-=dt;
       if(G.stepT<=0){
-        var stepVol=(diff().stepFloor+0.24*prox*prox)*(1+cuePerkMul()*lv("hearing"))*(G.windowPatrol?0.78:1)*cueMul();
         playStep(pat,stepVol);
         if(prox>0.55&&(meta.difficulty==="easy"||meta.difficulty==="normal"))vibrate(14);
-        else if(prox>0.88)vibrate(8);
+        else if(prox>0.65)vibrate(11);
         if(Math.random()<0.35)SFX.floorCreak((0.4+0.9*prox)*cueMul());
         if(G.windowPatrol&&Math.random()<0.4)SFX.cloth((0.5+prox)*cueMul());
         G.stepT=pat.steps[G.stepIdx%pat.steps.length];G.stepIdx++;
+      }
+      /* 进门前保底：最后 0.9 秒内不许出现脚步空档，节奏再慢也要在门口补上响步，
+         保证被抓前一定听见她到门口了。 */
+      if(remain<=0.9&&remain>0&&G.phaseT-(G.lastStepPhaseT==null?-9:G.lastStepPhaseT)>0.34){
+        playStep(pat,Math.max(stepVol,0.42*cueMul())); /* 保底步也随难度分档：简单最响、夜猫最轻但听得见 */
+        vibrate(16);
+        G.stepT=Math.max(G.stepT,0.34);
       }
       /* 衣料摩擦：她走到一半时一次 */
       if(!G.clothDone&&prox>0.55){G.clothDone=true;SFX.cloth((0.8+0.6*prox)*cueMul())}
@@ -8620,6 +8766,24 @@ function update(dt){
     if(G.backEggCd>0)G.backEggCd-=dt;
     if(G.holding&&G.posture==="back"&&G.backEggCd<=0)triggerBackEgg(false);
     if(G.holding&&G.posture==="door"){G.broT-=dt;if(G.broT<=0){G.broT=26+Math.random()*14;broMessage()}}
+    /* 连聊双倍分：倒计时内她更容易提前来查——脚步照样至少提前 3 秒，关屏能躲 */
+    if(G.doubleT>0){
+      G.doubleT-=dt;G.doubleGrace-=dt;
+      if(G.phase==="calm"&&G.doubleGrace<=0&&Math.random()<dt*0.11)beginWarning();
+    }
+    /* 照片加载诱惑：亮屏才加载，卡到 99% 时脚步声起，贪看还是关屏 */
+    if(G.photoTempt&&G.photoTempt.stage==="loading"&&G.holding){
+      var _pt=G.photoTempt;_pt.msg.loadPct=Math.min(99,(_pt.msg.loadPct||0)+dt*45);
+      var _lb=document.querySelector(".loadBar i"),_lp=document.querySelector(".loadPct");
+      if(_lb)_lb.style.width=_pt.msg.loadPct+"%";
+      if(_lp)_lp.textContent=Math.floor(_pt.msg.loadPct)+"%";
+      if(_pt.msg.loadPct>=99){
+        _pt.stage="gamble";_pt.closedDuring=false;
+        var _pr=scene.getBoundingClientRect();
+        floatScore("照片加载到 99%…脚步声来了",_pr.width*0.24,_pr.height*0.3,"#ff9db1");
+        if(G.phase==="calm"||(G.phase==="warning"&&G.phaseDur-G.phaseT<3))summonPatrol(null,true);
+      }
+    }
     /* 限时闪照倒计时：亮屏时才走，过期就没了 */
     if(G.flashMsg&&G.holding){
       G.flashMsg.msg.flashLeft-=dt;
@@ -8679,7 +8843,7 @@ function update(dt){
       G.tier=newTier;G.maxMult=Math.max(G.maxMult,greed());
       if(newTier>=2)greedReward(newTier); /* 贪越久她越暧昧、照片越好看；升档不响提示音 */
     }
-    G.score+=16*greed()*nightMult()*st.scoreMul*st.postureMul*dt;
+    G.score+=16*greed()*nightMult()*st.scoreMul*st.postureMul*(G.doubleT>0?2:1)*dt;
     clampNightScore(); /* 本夜到上限后继续探索不加分 */
     G.battery=Math.max(0,G.battery-(diff().battDrain||0.36)*st.battMul*dt); /* 耗电按难度：简单也掉得快，无限充电就是拿来用的，不充会跌破 60 安全线 */
     var phaseMul=G.phase==="warning"?1.55:1;
@@ -8702,34 +8866,21 @@ function update(dt){
     if(G.heartT<=0){G.heartT=0.95;SFX.heart(0.07*cueMul());}
   }
 
-  if(G.battery<20&&playable()&&G.phase!=="caught"){
-    caught("电量跌破 20%，屏幕自己灭了，露馅了。");return;
-  }
   if(G.escapeShieldT>0)G.escapeShieldT-=dt;
   if(G.crisisCd>0)G.crisisCd-=dt;
+  /* 电量跌破 20% 也不直接抓：把她招来，至少 3 秒脚步预警。
+     预警里赶紧充电把电量拉回 60% 以上、或关屏装睡，都能躲；还亮着贪到她进门才抓。 */
+  if(G.battery>=30)G.battSummoned=false;
+  if(G.battery<20&&playable()&&!G.battSummoned){
+    G.battSummoned=true;
+    summonPatrol("电量快没了！她要来了，快关屏");
+  }
+  /* 暴露拉满只招巡查，不直接抓人：脚步至少提前 3 秒可听见，
+     预警内关屏/挂断装睡必躲过，仍亮屏贪到预警结束才在 entryCheck 判定。 */
   if(G.exposure>=100&&playable()){
     G.exposure=100;
-    if(G.expoCrisisT<=0&&G.crisisCd<=0){
-      /* 暴露拉满不直接抓：给一小会儿反应，及时关屏/挂断约 70% 能逃（标准） */
-      G.expoCrisisTotal=crisisWindow();G.expoCrisisT=G.expoCrisisTotal;
-      scene.classList.add("crisis");vibrate([90,50,90]);SFX.battWarn();
-      var _cr=scene.getBoundingClientRect();
-      floatScore(G.call?"暴露拉满！快挂断关屏":"暴露拉满！快关屏",_cr.width*0.28,_cr.height*0.3,"#ff5d6c");
-    }
-  }
-  if(G.expoCrisisT>0&&playable()){
-    G.expoCrisisT-=dt;
-    if(G.expoCrisisT<=0){
-      scene.classList.remove("crisis");
-      if(!G.holding&&!(G.call&&(G.call.stage==="ring"||G.call.stage==="talk"))){
-        /* 已经关屏且没在通话：装睡成功，暴露回落，不抓 */
-        G.exposure=68;G.escapeShieldT=2.5;G.crisisCd=3;
-      }else{
-        caught(G.call?"通话声和屏幕光一起暴露了，她直接掀被子。":
-          "暴露拉满还没关屏，屏幕光把整个被窝都照亮了，她直接掀被子。");
-        return;
-      }
-    }
+    if(!G.summonedWarn&&G.crisisCd<=0)
+      summonPatrol(G.call?"暴露拉满！她要来了，快挂断关屏":"暴露拉满！她要来了，快关屏");
   }
   vignette.style.opacity=0; /* 无边缘泛红、无画面变红，危险只靠听 */
   scene.classList.toggle("playingScene",G.holding&&canPlay());
@@ -8769,6 +8920,9 @@ function render(){
   var _efBg=ex<40?"#2ee6a8":(ex<70?"#ffd166":(ex<85?"#ff9f43":"#ff2e4d"));
   if(render._efBg!==_efBg){render._efBg=_efBg;ef.style.background=_efBg}
   var _mv=greed().toFixed(1);if($("multVal").textContent!==_mv)$("multVal").textContent=_mv;
+  var _dc=$("doubleChip");if(_dc){var _dshow=G.doubleT>0&&playable();
+    if(_dc.classList.contains("show")!==_dshow)_dc.classList.toggle("show",_dshow);
+    if(_dshow)$("doubleVal").textContent=Math.max(0,G.doubleT).toFixed(1)}
   var _mpCls=greed()>=3?"mega":(greed()>=2?"hot":"");
   if(render._mpCls!==_mpCls){render._mpCls=_mpCls;$("multPill").className=_mpCls;$("multPill").id="multPill"}
   var interval=stats().tierInterval;
@@ -8845,13 +8999,13 @@ function render(){
   playBtn.classList.toggle("locked",playable()&&(G.hideLock>0||G.extremeLock||G.charging||G.cooldownT>0));
   if(!render._pbMain){render._pbMain=playBtn.querySelector(".main");render._pbSub=playBtn.querySelector(".sub")}
   var _pbMain=
-    G.expoCrisisT>0?(G.call?"暴露拉满！快挂断关屏":"暴露拉满！快关屏"):
+    (G.summonedWarn&&G.phase==="warning")?(G.call?"她要来了！快挂断关屏":"她要来了！快关屏"):
     G.flipLock>0?(isClass()?"换姿势中…":"翻身中…"):G.hideLock>0?(isClass()?"塞好了，装听课中":"藏好了，装睡中"):G.extremeLock?(isClass()?"装听课中":"装睡中"):
     G.charging?(isClass()?"桌下充电中":"书桌充电中"):(callActive()&&G.holding)?"通话中，先挂断":(G.holding&&G.graceT>0)?"点我关屏":G.holding?"屏幕亮着，松开关屏":
     arming?"别松手…":G.cooldownT>0?"闪屏了，装睡一下":"长按继续玩";
   if(render._pbMain.textContent!==_pbMain)render._pbMain.textContent=_pbMain;
   var _pbSub=
-    G.expoCrisisT>0?"反应快就有机会逃过一劫 · 标准约七成":
+    (G.summonedWarn&&G.phase==="warning")?"脚步声越来越近，关屏装睡就能躲过":
     G.hideLock>0?(isClass()?"装听课中，先别动":"装睡中，先别动"):
     G.charging?"松开充电按钮拔线":
     (callActive()&&G.holding)?"屏幕不会自动关 · 挂断后再点大按钮关屏":
@@ -9953,8 +10107,7 @@ function togglePause(force){
   if(G.paused){hide("imgViewer");releasePlay(true);if(G.charging)releaseCharge(false);
     if($("pauseGoal"))$("pauseGoal").textContent=chatGoalText()+" · 电量保持 ≥60%";
     autosave();show("pauseOverlay")}
-  else{hide("pauseOverlay");hide("settingsOverlay");hide("devOverlay");
-    if(G.expoCrisisT>0&&!G.holding)resolveExpoCrisis("close")}
+  else{hide("pauseOverlay");hide("settingsOverlay");hide("devOverlay")}
 }
 tap($("pauseBtn"),function(){if(G.paused){show("pauseOverlay");return}audio();try{syncSettingsUI()}catch(e){}togglePause()});
 tap($("resumeBtn"),function(){if(G.paused)togglePause()});
@@ -10482,9 +10635,10 @@ function tutLoop(now){
         tut.cue=true;tut.cueT=2.2;
         $("tutScreen").className="danger";$("tutScreen").id="tutScreen";
         tutHint("脚步声来了，越来越近——立刻松手装睡！正式夜里没有这行字，全靠听脚步和心跳。");
-        tone(90,0.16,"sine",0.12,60);vibrate(80);
-        setTimeout(function(){if(tut.cue&&tut.holding)tone(90,0.16,"sine",0.16,55)},450);
-        setTimeout(function(){if(tut.cue&&tut.holding)tone(85,0.18,"sine",0.2,50)},900);
+        /* 教学夜就用正式夜的真脚步声，越走越响，耳朵先记住这个声音 */
+        SFX.step(0.3,false);SFX.heart(0.25);vibrate(80);
+        setTimeout(function(){if(tut.cue&&tut.holding){SFX.step(0.45,false);SFX.heart(0.35)}},450);
+        setTimeout(function(){if(tut.cue&&tut.holding){SFX.step(0.62,false);SFX.heart(0.45)}},900);
       }else if(tut.cue){
         tut.cueT-=dt;
         if(tut.cueT<=0){
@@ -10739,7 +10893,7 @@ syncDevEntry();
    玩的时候额外耗电、额外涨暴露；关屏/切走/暂停自动停。 */
 var MG=null,miniBackGuardUntil=0;
 var MINI_INFO={
-  plane:{title:"打飞机",help:"拖动或按 ◀ ▶ 移动，自动开火。击落一架 +3 分，别被撞上。"},
+  plane:{title:"打飞机",help:"拖动或按 ◀ ▶ 移动，自动开火。击落一架 +3 分，别被撞上。大飞机残血时脚步声起，贪最后一击还是关屏，你选。"},
   tetris:{title:"俄罗斯方块",help:"◀ ▶ 移动，↻ 旋转，▼ 加速下落。消一行 +15 分，堆到顶结束。"},
   jump:{title:"跳一跳",help:"按住蓄力、松手跳。跳中下一块 +8 分，落正中心 +16 分。"},
   flappy:{title:"飞鸟",help:"点屏幕或按「扇翅膀」往上飞。过一根管 +8 分，撞管或落地结束。"}
@@ -10858,7 +11012,7 @@ function miniReleaseCharge(){
 }
 function miniReset(){
   var k=MG.kind;
-  if(k==="plane")MG.st={x:0.5,y:0.86,bullets:[],foes:[],spawn:0,shot:0,t:0};
+  if(k==="plane")MG.st={x:0.5,y:0.86,bullets:[],foes:[],spawn:0,shot:0,t:0,boss:null,bossT:16,bossWarned:false};
   else if(k==="tetris"){MG.st={grid:[],cur:null,dropT:0};for(var i=0;i<16;i++)MG.st.grid.push(new Array(10).fill(0));tetSpawn()}
   else if(k==="jump")MG.st={x:52,y:0,plat:[{x:52,w:46},{x:150,w:40}],charging:false,power:0,jumping:false,jt:0,jx0:0,jy0:0,jdx:0,jh:0,landed:0};
   else MG.st={y:0.45,vy:0,pipes:[],spawn:0,t:0};
@@ -10928,6 +11082,31 @@ function miniPlane(ctx,dt){
   ctx.fillStyle="#ffd166";
   st.bullets.forEach(function(b){ctx.fillRect(b.x-1.5,b.y-7,3,9)});
   var px=st.x*W,py=st.y*H,dead=false;
+  /* Boss 大飞机：残血时巡查脚步起，贪最后一击还是关屏——预警至少 3 秒，关屏能躲 */
+  st.bossT-=dt;
+  if(!st.boss&&st.bossT<=0){st.boss={x:W/2,y:-42,vy:16,hp:20,maxHp:20,t:0};st.bossWarned=false;
+    var _br=scene.getBoundingClientRect();floatScore("大飞机来了！",_br.width*0.4,_br.height*0.3,"#ff5d6c")}
+  if(st.boss){
+    var bo=st.boss;bo.t+=dt;
+    if(bo.y<H*0.2)bo.y+=bo.vy*dt;else bo.y=H*0.2+Math.sin(bo.t*1.7)*8;
+    bo.x=W/2+Math.sin(bo.t*0.9)*(W*0.28);
+    for(var bi=st.bullets.length-1;bi>=0;bi--){
+      var bb=st.bullets[bi];
+      if(Math.abs(bb.x-bo.x)<36&&Math.abs(bb.y-bo.y)<26){
+        st.bullets.splice(bi,1);bo.hp--;tone(900,0.04,"square",0.02);
+        if(bo.hp<=bo.maxHp*0.25&&bo.hp>0&&!st.bossWarned){
+          st.bossWarned=true;
+          var _br2=scene.getBoundingClientRect();
+          floatScore("Boss 残血！脚步声来了",_br2.width*0.3,_br2.height*0.3,"#ff5d6c");
+          if(playable()&&(G.phase==="calm"||(G.phase==="warning"&&G.phaseDur-G.phaseT<3)))summonPatrol(null,true);
+        }
+        if(bo.hp<=0){miniAward(40,150);tone(1400,0.12,"square",0.05);vibrate(60);
+          var _br3=scene.getBoundingClientRect();floatScore("击落 Boss！",_br3.width*0.4,_br3.height*0.3,"#ffd166");
+          st.boss=null;st.bossT=26;break}
+      }
+    }
+    if(st.boss&&Math.abs(bo.x-px)<42&&Math.abs(bo.y-py)<40)dead=true;
+  }
   st.foes=st.foes.filter(function(f){
     f.y+=f.vy*dt;
     for(var i=0;i<st.bullets.length;i++){
@@ -10946,6 +11125,16 @@ function miniPlane(ctx,dt){
     ctx.moveTo(f.x,f.y+13);ctx.lineTo(f.x-12,f.y-9);ctx.lineTo(f.x-4,f.y-5);
     ctx.lineTo(f.x+4,f.y-5);ctx.lineTo(f.x+12,f.y-9);ctx.closePath();ctx.fill();
   });
+  if(st.boss){var bo2=st.boss;
+    ctx.fillStyle="#e83e6b";ctx.beginPath();
+    ctx.moveTo(bo2.x,bo2.y+30);ctx.lineTo(bo2.x-38,bo2.y-18);ctx.lineTo(bo2.x-14,bo2.y-10);
+    ctx.lineTo(bo2.x+14,bo2.y-10);ctx.lineTo(bo2.x+38,bo2.y-18);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(bo2.x,bo2.y-2,8,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.25)";ctx.fillRect(bo2.x-40,bo2.y-34,80,6);
+    ctx.fillStyle="#ff2e4d";ctx.fillRect(bo2.x-40,bo2.y-34,80*Math.max(0,bo2.hp/bo2.maxHp),6);
+    ctx.fillStyle="#ffd7dd";ctx.font="bold 10px sans-serif";ctx.textAlign="center";
+    ctx.fillText("BOSS",bo2.x,bo2.y-40);
+  }
   ctx.fillStyle="#7dd3fc";ctx.beginPath();
   ctx.moveTo(px,py-17);ctx.lineTo(px-14,py+13);ctx.lineTo(px-5,py+8);
   ctx.lineTo(px+5,py+8);ctx.lineTo(px+14,py+13);ctx.closePath();ctx.fill();
